@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kampung Sungai Melayu — Eco pelancongan Bakau</title>
+<meta name="description" content="Eco pelancongan di kampung nelayan tepi sungai: lorong hutan bakau, boat, pinto ketam dan asam pedas. Buka setiap hari, 9.00 pagi – 4.30 petang.">
+<meta name="claude:search" content="A scrolling landing page for a riverside fishing village with mangrove boat tours. A pencil-and-watercolour sketch of the village jetty turns into a drone view as you scroll, followed by a sideways 3D gallery of destinations, a four-step visitor journey with real photos and a river panorama with daily opening hours and a WhatsApp contact button, and closes with a paper-style location map with coordinates. A floating guide tells visitors to keep scrolling. A language menu switches the text between Bahasa Indonesia, Bahasa Malaysia and English. Deep green-black sections with sand and terracotta accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preload" as="image" href="assets/plate-v2.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap"></noscript>
+<style>
+:root{
+  --sand:#EDE3D8;--acc:#C46A45;--ink:#1F2620;--dark:#111512;--lt:#EFF0E9;--grey:#7D857A;--body:#545C51;--wa:#25D366;
+  --u:min(calc(100vw / 1440), calc(100vh / 900));
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+html,body{background:var(--dark)}
+body{font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;color:var(--lt)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:20px;height:20px;flex:none}
+
+/* ---------- nav ---------- */
+nav{--in:20px;position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:2px;
+  background:rgba(24,29,25,.94);border:1px solid rgba(239,240,233,.14);border-radius:999px;padding:6px;
+  color:var(--lt);font-size:15px;white-space:nowrap}
+nav .lk{padding:10px 16px;border-radius:999px;opacity:.85;transition:opacity .25s,background .25s}
+nav .lk:first-child{padding-left:var(--in)}
+nav .lk:hover{opacity:1;background:rgba(239,240,233,.08)}
+nav .pill{margin-left:6px;background:var(--lt);color:var(--ink);border-radius:999px;padding:11px var(--in);font-weight:500}
+
+/* language menu */
+.lang{margin-left:6px}
+.lang-btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 12px;border-radius:999px;opacity:.9;transition:background .25s,opacity .25s}
+.lang-btn:hover,.lang-btn[aria-expanded="true"]{opacity:1;background:rgba(239,240,233,.1)}
+.lang-btn .globe{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4}
+.lang-btn .code{font-weight:500;letter-spacing:.06em}
+.lang-btn .caret{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.lang-btn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:228px;padding:6px;border-radius:16px;display:grid;gap:2px;
+  background:rgba(24,29,25,.98);border:1px solid rgba(239,240,233,.14);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.lang-menu[hidden]{display:none}
+.lang-menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 14px;border-radius:10px;text-align:left;color:rgba(239,240,233,.86);font-size:15px}
+.lang-menu button b{font-weight:600;font-size:12px;letter-spacing:.12em;width:26px;color:rgba(239,240,233,.5)}
+.lang-menu button:hover{background:rgba(239,240,233,.08);color:var(--lt)}
+.lang-menu button[aria-current="true"]{background:rgba(196,106,69,.2);color:var(--lt)}
+.lang-menu button[aria-current="true"] b{color:var(--acc)}
+.lang-menu button .tick{margin-left:auto;width:16px;height:16px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.lang-menu button[aria-current="true"] .tick{visibility:visible}
+
+@media (min-width:1700px){nav{--in:24px;font-size:16.5px}nav .lk{padding:11px 19px}nav .pill{padding:12px var(--in)}}
+@media (max-width:1100px){nav{font-size:14px}nav .lk{padding:9px 12px}}
+@media (max-width:900px){nav{--in:16px;font-size:13.5px}nav .lk{padding:9px 9px}nav .pill{padding:10px var(--in)}.lang-btn{padding:0 9px}}
+@media (max-width:700px){nav{top:12px;padding:5px}nav .lk{display:none}nav .pill{margin-left:4px}.lang{margin-left:0}.lang-btn{padding:0 12px 0 var(--in)}}
+@media (max-width:360px){nav{--in:14px}nav .pill{font-size:13.5px}}
+
+/* ---------- hero ---------- */
+#hero{position:relative;height:330vh;background:var(--sand);color:var(--ink)}
+#hero .stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.media{position:absolute;inset:0}
+.media img,.media canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block}
+#heroCv,#heroEnd{opacity:0}
+.scrimL{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(249,245,233,.93) 0%,rgba(249,245,233,.82) 36%,rgba(249,245,233,0) 60%)}
+.scrimR{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;background:linear-gradient(270deg,rgba(17,21,18,.84) 0%,rgba(17,21,18,.62) 36%,rgba(17,21,18,0) 62%)}
+.scrimR.on{opacity:1}
+.scrim{display:none;position:absolute;left:0;right:0;bottom:0;height:55%;pointer-events:none;background:linear-gradient(0deg,rgba(249,245,233,.6) 0%,rgba(249,245,233,0) 100%)}
+.cells{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.copy{position:absolute;left:calc(100*var(--u));top:calc(280*var(--u));width:max(380px,calc(620*var(--u)));z-index:3}
+.copy p.s{text-wrap:balance;font-size:max(16px,calc(19*var(--u)));line-height:1.6;color:var(--body);max-width:max(300px,calc(450*var(--u)));margin-bottom:calc(40*var(--u))}
+.copy .split{font-weight:300;font-size:max(38px,calc(66*var(--u)));line-height:1.1;letter-spacing:-.025em}
+.copy .l1,.copy .l2{display:block}
+.copy .l1{color:#7E8876}
+.copy .l2{color:var(--ink);font-weight:500}
+.copy.b{left:auto;right:calc(90*var(--u));text-align:right;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.copy.b.on{pointer-events:auto;opacity:1;visibility:visible;transition:opacity .35s ease}
+.copy.b p.s{margin-left:auto;color:rgba(239,240,233,.8)}
+.copy.b .l1{color:rgba(239,240,233,.62)}
+.copy.b .l2{color:var(--lt)}
+.cta{margin-top:calc(36*var(--u));display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;font-size:max(15px,calc(16*var(--u)))}
+.copy.b .cta{justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--sand);font-weight:500;transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn.wa .ico{color:var(--wa)}
+.btn.gm{background:#FBF6EC;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.gm .ico{color:var(--acc)}
+.pair{display:flex;gap:12px}
+.pair .btn{white-space:nowrap}
+.pair .sm{display:none}
+#copyA .cta{flex-direction:column;align-items:flex-start;gap:14px}
+.sec{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--body)}
+.sec:hover{color:var(--ink)}
+.sec i{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+#copyA .sec{padding:0 16px;border-radius:999px;background:rgba(237,227,216,.86);color:var(--ink)}
+.copy.b .btn{background:var(--lt);color:var(--ink)}
+.copy.b .sec{color:rgba(239,240,233,.82)}
+.ch{display:inline-block;white-space:pre;opacity:0;filter:blur(8px)}
+.ch.in{opacity:1;filter:blur(0);transition:opacity .18s ease-out,filter .18s ease-out}
+.fadeup{opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.fadeup.in{opacity:1;transform:none}
+
+/* ---------- scroll guide ---------- */
+.cue{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);z-index:48;display:flex;align-items:center;gap:10px;
+  min-height:46px;padding:6px 18px 6px 6px;border-radius:999px;background:rgba(24,29,25,.92);border:1px solid rgba(239,240,233,.16);
+  color:var(--lt);font-size:14.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s var(--ease)}
+.cue.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.cue:hover{background:rgba(31,38,32,.96)}
+.cue .rg{position:relative;width:34px;height:34px;flex:none}
+.cue .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.cue .ring circle{fill:none;stroke-width:2.2}
+.cue .ring .tr{stroke:rgba(239,240,233,.16)}
+.cue .ring .pg{stroke:var(--acc);stroke-dasharray:88;stroke-dashoffset:88;stroke-linecap:round}
+.cue .ar{position:absolute;inset:0;display:grid;place-items:center;transition:transform .45s var(--ease)}
+.cue .chev{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;animation:bob 1.6s ease-in-out infinite}
+.cue.up .ar{transform:rotate(180deg)}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+
+/* ---------- masked line reveal ---------- */
+.ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ln>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.rv.in .ln>span{transform:none}
+.rv .ln:nth-child(2)>span{transition-delay:.05s}
+.rv .ln:nth-child(3)>span{transition-delay:.1s}
+.dim{color:rgba(239,240,233,.55)}
+.acc{color:var(--acc)}
+.eyebrow{font-size:max(12px,calc(12*var(--u)));letter-spacing:.28em;text-transform:uppercase;color:rgba(239,240,233,.66)}
+
+/* ---------- intro ---------- */
+#proof{padding:calc(190*var(--u)) calc(100*var(--u)) calc(40*var(--u))}
+#proof .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+#proof h2{font-weight:400;font-size:max(36px,calc(66*var(--u)));line-height:1.05;letter-spacing:-.03em}
+#proof .top p{max-width:max(320px,calc(420*var(--u)));font-size:max(16px,calc(17.5*var(--u)));line-height:1.65;color:rgba(239,240,233,.7)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:calc(70*var(--u));border:1px solid rgba(239,240,233,.14);border-radius:calc(12*var(--u))}
+.stats>div{padding:calc(28*var(--u)) calc(28*var(--u))}
+.stats>div+div{border-left:1px solid rgba(239,240,233,.14)}
+.stats b{display:block;font-weight:500;font-size:max(22px,calc(32*var(--u)));letter-spacing:-.02em}
+.stats span{display:block;margin-top:8px;font-size:max(11.5px,calc(12*var(--u)));letter-spacing:.2em;text-transform:uppercase;color:rgba(239,240,233,.58)}
+
+/* ---------- gallery ---------- */
+#gallery{position:relative}
+#gallery .stick{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1400px}
+.track{position:absolute;inset:0;transform-style:preserve-3d}
+.slide{position:absolute;top:0;left:0;height:100%;width:80vw;will-change:transform}
+.slide .txt{position:absolute;left:8vw;top:50%;transform:translateY(-50%);width:28vw}
+.slide h3{font-weight:500;font-size:max(34px,calc(64*var(--u)));line-height:.98;letter-spacing:-.02em;text-transform:uppercase;margin:calc(18*var(--u)) 0 calc(30*var(--u));min-height:1.96em}
+.slide hr{border:0;border-top:1px solid rgba(239,240,233,.18);margin-bottom:calc(18*var(--u))}
+.slide .val{font-size:max(22px,calc(32*var(--u)));font-weight:400;color:var(--acc);margin:calc(8*var(--u)) 0 calc(20*var(--u))}
+.slide p{font-size:max(16px,calc(17*var(--u)));line-height:1.62;color:rgba(239,240,233,.72);max-width:max(280px,calc(380*var(--u)))}
+.slide .more{display:inline-block;margin-top:calc(34*var(--u));border-bottom:1px solid rgba(239,240,233,.4);padding-bottom:4px}
+.card{position:absolute;left:41vw;top:50%;width:44vw;height:min(62vh,34vw);margin-top:calc(min(62vh,34vw) / -2);border-radius:calc(14*var(--u));overflow:hidden;
+  background-color:#1E231F;background-repeat:no-repeat;background-size:cover;background-position:50% 50%;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.gl{opacity:.55}
+.prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(239,240,233,.08)}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.arw{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;display:grid;place-items:center;color:rgba(239,240,233,.7);z-index:4}
+.arw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.arw.prev{left:2vw}.arw.next{right:2vw}
+
+/* ---------- visitor journey ---------- */
+#process{border-top:1px solid rgba(239,240,233,.1)}
+#process .intro{padding:calc(170*var(--u)) calc(100*var(--u)) calc(40*var(--u));display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+#process .intro h2{font-weight:400;font-size:max(32px,calc(62*var(--u)));line-height:1.06;letter-spacing:-.03em}
+#process .intro p{max-width:max(320px,calc(400*var(--u)));font-size:max(16px,calc(17.5*var(--u)));line-height:1.65;color:rgba(239,240,233,.7)}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0 calc(100*var(--u))}
+.stage{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:max(330px,calc(500*var(--u)))}
+.badge{display:flex;align-items:center;gap:12px}
+.badge b{background:var(--acc);color:var(--dark);font-weight:600;font-size:max(12px,calc(13*var(--u)));padding:4px 8px;border-radius:3px}
+.stage h3{font-weight:500;font-size:max(28px,calc(48*var(--u)));line-height:1.08;letter-spacing:-.025em;margin:calc(22*var(--u)) 0}
+.stage p{font-size:max(16px,calc(17.5*var(--u)));line-height:1.65;color:rgba(239,240,233,.72)}
+.stage ul{list-style:none;margin-top:calc(22*var(--u))}
+.stage li{display:flex;align-items:center;gap:14px;font-size:max(12px,calc(12.5*var(--u)));letter-spacing:.2em;text-transform:uppercase;color:rgba(239,240,233,.8);padding:calc(7*var(--u)) 0}
+.stage li::before{content:"";width:22px;height:1px;background:var(--acc);flex:none}
+.pcard{position:sticky;top:calc(50vh - min(30vh,19vw));height:min(60vh,38vw);border-radius:calc(14*var(--u));overflow:hidden;margin-left:calc(40*var(--u));background:#1E231F}
+.lay{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover;background-position:50% 50%}
+.lay.wipe{clip-path:inset(0 0 0 100%)}
+.lay.wipe.go{clip-path:inset(0 0 0 0);transition:clip-path .36s cubic-bezier(.65,0,.35,1)}
+.cap{position:absolute;left:calc(18*var(--u));bottom:calc(18*var(--u));z-index:3;background:rgba(17,21,18,.82);border-radius:calc(8*var(--u));padding:calc(10*var(--u)) calc(14*var(--u));font-size:max(11px,calc(11.5*var(--u)));letter-spacing:.2em;text-transform:uppercase;line-height:1.6}
+
+/* ---------- strip + band ---------- */
+.strip{height:calc(14*var(--u));background:var(--sand)}
+#band{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#191D1A;clip-path:inset(0)}
+#band .img{position:fixed;left:0;right:0;top:-5vh;height:110vh;background-size:cover;background-position:62% 50%;background-repeat:no-repeat;will-change:transform}
+#band .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,11,10,.5),rgba(9,11,10,0) 58%),linear-gradient(0deg,rgba(9,11,10,.45),rgba(9,11,10,0) 48%)}
+#band .wash{position:absolute;inset:0;background:var(--sand);opacity:.55}
+#band h2{position:absolute;z-index:2;left:calc(100*var(--u));bottom:calc(80*var(--u));font-weight:500;font-size:max(38px,calc(92*var(--u)));line-height:.98;letter-spacing:-.03em;text-transform:uppercase;color:var(--lt);max-width:calc(100vw - 200*var(--u) - 230px)}
+#band .st{position:absolute;z-index:2;right:calc(100*var(--u));bottom:calc(86*var(--u));text-align:right;color:var(--lt)}
+#band .st b{font-weight:500;font-size:max(26px,calc(40*var(--u)))}
+#band .st span{display:block;font-size:max(11px,calc(11.5*var(--u)));letter-spacing:.24em;opacity:.75}
+
+/* visit card: hours + WhatsApp */
+.visit{position:absolute;z-index:2;left:calc(100*var(--u));top:max(96px,calc(128*var(--u)));width:max(310px,calc(390*var(--u)));
+  padding:max(20px,calc(26*var(--u))) max(20px,calc(28*var(--u)));border-radius:max(14px,calc(18*var(--u)));
+  background:rgba(14,17,15,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(239,240,233,.16);color:var(--lt)}
+.visit .hrs{font-size:max(34px,calc(50*var(--u)));font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:10px 0 6px}
+.visit .sub{font-size:max(15px,calc(16*var(--u)));color:rgba(239,240,233,.78)}
+.days{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:18px 0 16px}
+.days li{text-align:center;font-size:max(12px,calc(13*var(--u)));padding:8px 0;border:1px solid rgba(239,240,233,.22);border-radius:8px;color:rgba(239,240,233,.88)}
+.days li.today{background:var(--acc);border-color:var(--acc);color:var(--dark);font-weight:600}
+.now{display:flex;align-items:flex-start;gap:10px;margin-bottom:18px;font-size:max(14.5px,calc(15*var(--u)));color:rgba(239,240,233,.9);line-height:1.4}
+.now i{width:9px;height:9px;margin-top:6px;border-radius:50%;background:#9AA294;flex:none}
+.now.open i{background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.2)}
+.now small{display:block;font-size:12.5px;color:rgba(239,240,233,.55)}
+.wa-big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:999px;background:var(--lt);color:var(--ink);font-weight:500;font-size:max(15.5px,calc(16.5*var(--u)));transition:transform .2s var(--ease)}
+.wa-big:hover{transform:translateY(-1px)}
+.wa-big .ico{color:#1DA851}
+.visit .num{margin-top:10px;text-align:center;font-size:14px;color:rgba(239,240,233,.62)}
+
+/* ---------- location: paper map ---------- */
+#loc{position:relative;min-height:max(680px,100vh);display:flex;align-items:center;overflow:hidden;background:var(--sand);color:var(--ink)}
+.map{position:absolute;top:0;right:0;bottom:0;left:32%}
+.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map::after{content:"";position:absolute;inset:-2px;pointer-events:none;background:linear-gradient(90deg,var(--sand) 13%,rgba(237,227,216,0) 40%),linear-gradient(0deg,var(--sand) 2%,rgba(237,227,216,0) 24%)}
+.lb{font-size:25px;font-weight:500;letter-spacing:.14em;fill:#4C5F4B}
+.lb.g{font-size:21px;fill:#54653F;paint-order:stroke;stroke:#C3CAA8;stroke-width:9px;stroke-linejoin:round}
+.pin{position:absolute;left:50%;top:50%;z-index:2}
+.pin i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--acc);border:5px solid #FBF6EC;box-shadow:0 3px 12px rgba(31,38,32,.4)}
+.pin i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--acc);animation:ping 2.6s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(3);opacity:0}}
+.pin span{position:absolute;top:26px;left:0;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--lt);font-size:14.5px;font-weight:500;padding:9px 15px;border-radius:999px;box-shadow:0 8px 24px rgba(31,38,32,.28)}
+.osm{position:absolute;right:14px;top:14px;z-index:2;font-size:12px;color:#4A5347;background:rgba(237,227,216,.8);padding:5px 9px;border-radius:6px}
+.osm:hover{text-decoration:underline}
+.loc-t{position:relative;z-index:2;margin-left:calc(100*var(--u));width:max(350px,calc(440*var(--u)));padding:110px 0 90px}
+#loc .eyebrow{color:var(--body)}
+#loc h2{font-weight:400;font-size:max(36px,calc(66*var(--u)));line-height:1.05;letter-spacing:-.03em;margin:calc(18*var(--u)) 0 calc(24*var(--u))}
+#loc p{font-size:max(16px,calc(17.5*var(--u)));line-height:1.65;color:var(--body);max-width:max(320px,calc(400*var(--u)))}
+.coord{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:calc(34*var(--u));padding:18px 0;border-top:1px solid rgba(31,38,32,.2);border-bottom:1px solid rgba(31,38,32,.2)}
+.coord b{display:block;font-weight:500;font-size:max(24px,calc(30*var(--u)));letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:8px 0 4px}
+.coord small{font-size:14.5px;color:var(--body);font-variant-numeric:tabular-nums}
+.coord button{flex:none;min-width:84px;min-height:44px;padding:0 16px;border:1px solid rgba(31,38,32,.35);border-radius:999px;font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.coord button:hover,.coord button.ok{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+#loc .cta{margin-top:calc(28*var(--u))}
+
+/* ---------- footer ---------- */
+.foot{background:var(--sand);color:var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:22px 40px;
+  padding:calc(60*var(--u)) calc(100*var(--u)) 110px;font-size:max(15px,calc(16*var(--u)))}
+.foot b{display:block;font-size:max(24px,calc(32*var(--u)));font-weight:500;letter-spacing:-.02em;margin-bottom:6px}
+.foot span{color:var(--body)}
+.foot .fr{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.foot .fr a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
+.foot .fr a .ico{color:#1DA851}
+.foot{position:relative;margin-top:-1px}
+.foot address{font-style:normal;margin-top:18px;line-height:1.6}
+.foot address .eyebrow{display:block;margin-bottom:4px;color:var(--body)}
+.foot .fr address a{display:block;min-height:0;font-weight:400;color:var(--ink)}
+.foot .fr address a::first-line{font-weight:500}
+.foot .fr address a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- phones + tablets (portrait) ---------- */
+@media (max-width:820px), (orientation:portrait){
+  :root{--u:calc(100vw / 760)}
+  #hero .stick,#gallery .stick{height:100vh;height:100svh}
+  .scrimL,.scrimR{display:none}
+  .scrim{display:block}
+  .media img,.media canvas{object-position:70% 50%}
+  .copy,.copy.b{left:4vw;right:4vw;top:auto;bottom:84px;width:auto;text-align:left;padding:20px 20px 18px;border-radius:18px;
+    background:rgba(249,245,233,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(17,21,18,.14)}
+  #copyA .sec{background:none;padding:0}
+  .copy .split{font-size:max(36px,calc(66*var(--u)))}
+  .copy p.s{max-width:none;margin-bottom:14px}
+  .copy.b p.s{margin-left:0;color:var(--body)}
+  .copy.b .l1{color:#7E8876}
+  .copy.b .l2{color:var(--ink)}
+  .copy.b .btn{background:var(--ink);color:var(--sand)}
+  .copy.b .sec{color:var(--body)}
+  .cta,.copy.b .cta{justify-content:flex-start;margin-top:16px;gap:4px 20px}
+  .cue{bottom:16px}
+  #proof{padding:120px 6vw 30px}
+  #proof .top{flex-direction:column;align-items:flex-start;gap:24px}
+  #proof .top p{max-width:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats>div{padding:22px 18px}
+  .stats>div+div{border-left:0}
+  .stats>div:nth-child(even){border-left:1px solid rgba(239,240,233,.14)}
+  .stats>div:nth-child(n+3){border-top:1px solid rgba(239,240,233,.14)}
+  .slide{width:100vw}
+  .card{left:7vw;width:86vw;top:78px;height:min(34vh,64vw);margin-top:0}
+  .slide .txt{left:7vw;top:calc(78px + min(34vh,64vw) + 24px);transform:none;width:86vw}
+  .slide h3{margin:10px 0 14px}
+  .slide .val{margin:4px 0 12px}
+  .slide p{max-width:none}
+  .slide .more{margin-top:18px}
+  .arw{display:none}
+  #process .intro{flex-direction:column;align-items:flex-start;padding:110px 6vw 20px;gap:22px}
+  #process .intro p{max-width:none}
+  .proc{display:flex;flex-direction:column;padding:0 6vw 42vh}
+  .pcol{order:-1;position:sticky;top:70px;height:0;z-index:2}
+  .pcard{position:relative;top:auto;height:min(34vh,62vw);margin-left:0;overflow:visible;background:none}
+  .pcard::before{content:"";position:absolute;left:-6vw;right:-6vw;top:-80px;bottom:-40px;background:linear-gradient(180deg,var(--dark) 0,var(--dark) calc(100% - 40px),rgba(17,21,18,0))}
+  .pcard .lay{border-radius:14px;overflow:hidden}
+  .cap{left:12px;bottom:12px}
+  .stage{padding-top:calc(min(34vh,62vw) + 60px);max-width:none;min-height:100vh;justify-content:flex-start}
+  #band{display:flex;flex-direction:column;gap:28px;height:auto;min-height:100vh;min-height:100svh;padding:84px 6vw 100px}
+  #band .img{background-position:80% 50%}
+  .visit{position:relative;left:auto;top:auto;width:auto;max-width:460px}
+  #band h2{position:relative;left:auto;bottom:auto;margin-top:auto;max-width:none;font-size:clamp(32px,10vw,72px)}
+  #band .st{position:relative;right:auto;bottom:auto;text-align:left}
+  #loc{display:block;min-height:0}
+  .map{position:relative;left:0;height:58vh;height:58svh;min-height:350px;max-height:640px}
+  .map::after{background:linear-gradient(0deg,var(--sand) 3%,rgba(237,227,216,0) 26%)}
+  .osm{top:auto;bottom:10px;right:4vw}
+  .loc-t{margin:0;width:auto;max-width:620px;padding:10px 6vw 40px}
+  #loc h2{margin:12px 0 16px}
+  #loc p{max-width:none}
+  .coord{margin-top:24px}
+  #loc .cta{margin-top:20px}
+  .foot{padding:44px 6vw 100px}
+  .foot .fr{align-items:flex-start;text-align:left}
+}
+@media (max-width:620px){
+  #copyA .cta{align-items:stretch;gap:4px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pair .btn{justify-content:center;padding:0 8px;gap:8px}
+  .pair .lg{display:none}
+  .pair .sm{display:inline}
+  .slide hr,.slide .lab,.slide .more{display:none}
+  .lb{font-size:32px}
+  .lb.g{font-size:29px}
+  .coord{gap:12px}
+  .coord b{font-size:clamp(18px,5.6vw,24px)}
+  .pin span{font-size:13.5px;padding:8px 13px}
+}
+/* phones and tablets held upright: the clip fills the top of the screen and fades into paper, the text card sits below it */
+@media (orientation:portrait){
+  #hero .stick{background:#F9F5E9}
+  #hero .media{bottom:auto;height:64%}
+  .scrim{top:calc(64% - 150px);bottom:auto;height:150px;background:linear-gradient(180deg,rgba(249,245,233,0) 0%,rgba(249,245,233,.75) 60%,#F9F5E9 100%)}
+}
+/* phones held sideways (short screens): compact card on the left under the menu, scroll guide in the corner */
+@media (orientation:landscape) and (max-height:520px){
+  .scrim{display:none}
+  .copy,.copy.b{left:4vw;right:auto;top:78px;bottom:auto;width:min(56vw,460px);padding:14px 18px 14px;border-radius:16px;text-align:left;
+    background:rgba(249,245,233,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(17,21,18,.14)}
+  .copy p.s{font-size:14.5px;line-height:1.5;margin:0 0 8px;max-width:none}
+  .copy .split{font-size:30px}
+  .cta,.copy.b .cta{margin-top:10px;gap:4px 16px;font-size:14px;justify-content:flex-start}
+  .btn{min-height:42px;padding:0 18px}
+  #copyA .cta{gap:0}
+  .cue{left:auto;right:12px;bottom:10px;transform:translate(0,16px)}
+  .cue.on{transform:none}
+}
+
+/* small laptops and tablets held sideways: short button names, so the pair stays clear of the jetty */
+@media (orientation:landscape) and (max-width:1180px),(orientation:landscape) and (max-height:640px){
+  .pair .lg{display:none}
+  .pair .sm{display:inline}
+}
+@media (max-width:340px){.pair .btn{gap:6px;padding:0 2px;font-size:14px}.pair .ico{width:18px;height:18px}}
+@media (orientation:landscape) and (max-height:340px){.copy,.copy.b{top:68px;padding:10px 16px 6px}.copy .split{font-size:25px}.copy p.s{margin-bottom:4px}}
+@media (prefers-reduced-motion:reduce){
+  .ch,.ch.in{opacity:1;filter:none;transition:none}
+  .fadeup{opacity:1;transform:none;transition:none}
+  .ln>span{transform:none;transition:none}
+  .cue .chev,.pin i::after{animation:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.6 7-11.9A7 7 0 0 0 5 9.6c0 5.3 7 11.9 7 11.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2.3a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l4.9-1.3A9.7 9.7 0 1 0 12 2.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.7 7.3c.3-.3.8-.3 1 .1l.9 1.9c.2.3.1.7-.2 1l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.3-.3.7-.4 1-.2l1.9.9c.4.2.4.7.1 1l-.7.8c-.5.5-1.3.7-2 .4-2.6-1-4.6-3-5.6-5.6-.3-.7-.1-1.5.4-2z" fill="currentColor"/></symbol>
+</svg>
+
+<nav aria-label="Navigasi utama" data-ka="nav.aria">
+  <a class="lk" href="#process" data-k="nav.exp">Pengalaman</a>
+  <a class="lk" href="#proof" data-k="nav.about">Tentang</a>
+  <a class="lk" href="#gallery" data-k="nav.dest">Destinasi</a>
+  <a class="lk" href="#band" data-k="nav.visit">Lawati</a>
+  <div class="lang" id="lang">
+    <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Bahasa: Bahasa Malaysia">
+      <svg class="globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M2.4 10h15.2M10 2.4c2.2 2.3 3.2 4.8 3.2 7.6s-1 5.3-3.2 7.6c-2.2-2.3-3.2-4.8-3.2-7.6s1-5.3 3.2-7.6z"/></svg>
+      <span class="code" id="langCode">BM</span>
+      <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3"/></svg>
+    </button>
+    <div class="lang-menu" id="langMenu" hidden>
+      <button type="button" data-lang="id" lang="id"><b>ID</b>Bahasa Indonesia<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+      <button type="button" data-lang="ms" lang="ms"><b>BM</b>Bahasa Malaysia<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+      <button type="button" data-lang="en" lang="en"><b>EN</b>English<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+    </div>
+  </div>
+  <a class="pill" href="#band" data-k="nav.plan">Rancang Lawatan</a>
+</nav>
+
+<section id="hero">
+  <div class="stick">
+    <div class="media">
+      <picture><source srcset="assets/plate-v2.webp" type="image/webp"><img id="heroPlate" src="assets/plate-v2.jpg" width="1920" height="1080" alt="Lakaran jeti Kampung Sungai Melayu di tepi sungai berhutan bakau" data-kalt="hero.alt" fetchpriority="high"></picture>
+      <img id="heroEnd" alt="" aria-hidden="true" decoding="async">
+      <canvas id="heroCv" aria-hidden="true"></canvas>
+    </div>
+    <div class="scrimL"></div>
+    <div class="scrim"></div>
+    <div class="scrimR"></div>
+
+    <div class="copy" id="copyA">
+      <p class="s fadeup" data-k="a.p">Eco pelancongan Sungai Melayu. Lorong hutan bakau, boat dan restoran asam pedas warisan turun‑temurun.</p>
+      <h1 class="split" aria-label="Akar bakau, arus sungai —"><span class="l1" aria-hidden="true" data-k="a.l1">Akar bakau,</span><span class="l2" aria-hidden="true" data-k="a.l2">arus sungai —</span></h1>
+      <div class="cta fadeup">
+        <div class="pair">
+          <a class="btn wa" href="https://wa.me/601167796693" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span class="lg" data-k="a.wa">Chat di WhatsApp</span><span class="sm">WhatsApp</span></a>
+          <a class="btn gm" href="https://maps.app.goo.gl/LXcWDRscQLMuw11d9" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="lg" data-k="a.map">Lokasi di Google Maps</span><span class="sm">Google Maps</span></a>
+        </div>
+        <a class="sec" href="#band"><i></i><span data-k="a.hrs">Buka setiap hari, 9 pagi – 4.30 petang</span></a>
+      </div>
+    </div>
+
+    <div class="copy b" id="copyB">
+      <p class="s fadeup" data-k="b.p">Dari jeti kampung hingga ke dalam lorong bakau, nelayan dan pemandu tempatan membawa anda mengenali sungai yang menjadi sumber rezeki mereka.</p>
+      <h2 class="split" aria-label="— dan kampung yang terus hidup."><span class="l1" aria-hidden="true" data-k="b.l1">— dan kampung</span><span class="l2" aria-hidden="true" data-k="b.l2">yang terus hidup.</span></h2>
+      <div class="cta fadeup">
+        <a class="btn" href="#band" data-k="b.plan">Rancang Lawatan</a>
+        <a class="sec" href="#gallery" data-k="b.dest">Lihat Destinasi</a>
+      </div>
+    </div>
+
+    <canvas class="cells" id="cells" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="top">
+    <h2 class="rv"><span class="ln"><span data-k="pr.h1">Hidup daripada sungai,</span></span><span class="ln dim"><span><span data-k="pr.h2a">dan masih terpelihara</span> <span class="acc" data-k="pr.h2b">hingga kini.</span></span></span></h2>
+    <p class="fadeup" data-k="pr.p">Sekilas wajah kampung nelayan di tepi sungai: lorong bakau, rumah panggung dan dapur asam pedas. Setiap pengalaman dikendalikan bersama pemandu dan nelayan tempatan yang membesar mengikut pasang surut air.</p>
+  </div>
+  <div class="stats">
+    <div class="fadeup"><b data-k="st1b">Hutan bakau</b><span data-k="st1s">Ekosistem pasang surut</span></div>
+    <div class="fadeup"><b data-k="st2b">Boat</b><span data-k="st2s">Dikemudi penduduk tempatan</span></div>
+    <div class="fadeup"><b data-k="st3b">Pinto ketam</b><span data-k="st3s">Kearifan nelayan</span></div>
+    <div class="fadeup"><b data-k="st4b">Asam pedas</b><span data-k="st4s">Rasa asli kampung</span></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="stick">
+    <div class="track">
+      <div class="slide" data-pos="50% 50%">
+        <div class="txt">
+          <div class="eyebrow" data-k="g.dest" data-arg="01 / 04">Destinasi 01 / 04</div>
+          <h3 data-k="g1.t">Lorong<br>Bakau</h3>
+          <hr>
+          <div class="eyebrow lab" data-k="g.lab">Pengalaman</div>
+          <div class="val" data-k="g1.v">Susur boat</div>
+          <p data-k="g1.p">Boat menyusuri lorong hijau di bawah lengkungan dahan bakau. Ketika air surut, akar-akar jangkang kelihatan jelas di sepanjang tebing.</p>
+          <a class="more eyebrow" href="#process" data-k="g.more">Lihat Butiran →</a>
+        </div>
+        <div class="card" role="img" aria-label="Lorong Bakau" data-ka="g1.t"></div>
+      </div>
+      <div class="slide" data-pos="42% 50%">
+        <div class="txt">
+          <div class="eyebrow" data-k="g.dest" data-arg="02 / 04">Destinasi 02 / 04</div>
+          <h3 data-k="g2.t">Dataran<br>Jeti</h3>
+          <hr>
+          <div class="eyebrow lab" data-k="g.lab">Pengalaman</div>
+          <div class="val" data-k="g2.v">Panorama senja</div>
+          <p data-k="g2.p">Kanopi berbentuk payung di atas tiang-tiang melengkung menjadi tempat berkumpul sebelum menaiki boat, juga tempat menanti matahari terbenam.</p>
+          <a class="more eyebrow" href="#process" data-k="g.more">Lihat Butiran →</a>
+        </div>
+        <div class="card" role="img" aria-label="Dataran Jeti" data-ka="g2.t"></div>
+      </div>
+      <div class="slide" data-pos="50% 60%">
+        <div class="txt">
+          <div class="eyebrow" data-k="g.dest" data-arg="03 / 04">Destinasi 03 / 04</div>
+          <h3 data-k="g3.t">Restoran<br>Asam Pedas</h3>
+          <hr>
+          <div class="eyebrow lab" data-k="g.lab">Pengalaman</div>
+          <div class="val" data-k="g3.v">Juadah tepi sungai</div>
+          <p data-k="g3.p">Restoran di atas tiang menghidangkan asam pedas ikan berlatarkan pemandangan sungai, dari tengah hari hingga lampu-lampu mula menyala.</p>
+          <a class="more eyebrow" href="#process" data-k="g.more">Lihat Butiran →</a>
+        </div>
+        <div class="card" role="img" aria-label="Restoran Asam Pedas" data-ka="g3.t"></div>
+      </div>
+      <div class="slide" data-pos="55% 50%">
+        <div class="txt">
+          <div class="eyebrow" data-k="g.dest" data-arg="04 / 04">Destinasi 04 / 04</div>
+          <h3 data-k="g4.t">Kampung<br>Nelayan</h3>
+          <hr>
+          <div class="eyebrow lab" data-k="g.lab">Pengalaman</div>
+          <div class="val" data-k="g4.v">Jelajah kampung</div>
+          <p data-k="g4.p">Rumah panggung, boat yang ditambat dan kehidupan harian nelayan yang masih mengikut rentak pasang surut sungai.</p>
+          <a class="more eyebrow" href="#process" data-k="g.more">Lihat Butiran →</a>
+        </div>
+        <div class="card" role="img" aria-label="Kampung Nelayan" data-ka="g4.t"></div>
+      </div>
+    </div>
+    <button class="arw prev" aria-label="Sebelumnya" data-ka="g.prev"><svg viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+    <button class="arw next" aria-label="Seterusnya" data-ka="g.next"><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg></button>
+    <div class="prog"><i></i></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="intro">
+    <h2 class="rv"><span class="ln"><span data-k="pc.h1">Dari jeti ke meja makan,</span></span><span class="ln dim"><span><span data-k="pc.h2a">mengikut</span> <span class="acc" data-k="pc.h2b">arus pasang surut.</span></span></span></h2>
+    <p class="fadeup" data-k="pc.p">Setiap lawatan bergerak mengikut rentak sungai: bertolak dari jeti, masuk ke hutan bakau, belajar daripada nelayan, lalu pulang melalui dapur kampung.</p>
+  </div>
+  <div class="proc">
+    <div class="stages">
+      <div class="stage" data-pos="50% 60%" data-cap="Jeti Sungai Melayu|Tempat berlepas" data-kcap="s1.cap">
+        <div class="badge fadeup"><b>01</b><span class="eyebrow" data-k="s1.e">Peringkat / Tiba</span></div>
+        <h3 class="rv"><span class="ln"><span data-k="s1.h1">Semuanya bermula</span></span><span class="ln"><span data-k="s1.h2">di jeti kampung.</span></span></h3>
+        <p class="fadeup" data-k="s1.p">Pengunjung mendaftar, memakai jaket keselamatan dan mendengar taklimat ringkas tentang sungai serta peraturan semasa berada di atas boat.</p>
+        <ul class="fadeup"><li data-k="s1.l1">Pendaftaran</li><li data-k="s1.l2">Jaket keselamatan</li><li data-k="s1.l3">Taklimat keselamatan</li></ul>
+      </div>
+      <div class="stage" data-pos="45% 62%" data-cap="Lorong Bakau|Susur boat" data-kcap="s2.cap">
+        <div class="badge fadeup"><b>02</b><span class="eyebrow" data-k="s2.e">Peringkat / Menyusur</span></div>
+        <h3 class="rv"><span class="ln"><span data-k="s2.h1">Masuk ke lorong</span></span><span class="ln"><span data-k="s2.h2">hutan bakau.</span></span></h3>
+        <p class="fadeup" data-k="s2.p">Boat bergerak perlahan di bawah kanopi. Pemandu menunjukkan akar jangkang, kesan jejak ketam dan peranan bakau dalam menahan hakisan tebing sungai.</p>
+        <ul class="fadeup"><li data-k="s2.l1">Susur sungai</li><li data-k="s2.l2">Mengenali bakau</li><li data-k="s2.l3">Memerhati hidupan liar</li></ul>
+      </div>
+      <div class="stage" data-pos="82% 40%" data-cap="Kampung Nelayan|Angkat pinto" data-kcap="s3.cap">
+        <div class="badge fadeup"><b>03</b><span class="eyebrow" data-k="s3.e">Peringkat / Belajar</span></div>
+        <h3 class="rv"><span class="ln"><span data-k="s3.h1">Belajar daripada</span></span><span class="ln"><span data-k="s3.h2">tangan nelayan.</span></span></h3>
+        <p class="fadeup" data-k="s3.p">Angkat pinto ketam bersama nelayan tempatan dan saksikan sendiri bagaimana kampung hidup seiring dengan pasang surut.</p>
+        <ul class="fadeup"><li data-k="s3.l1">Pinto ketam</li><li data-k="s3.l2">Kisah nelayan</li><li data-k="s3.l3">Kearifan tempatan</li></ul>
+      </div>
+      <div class="stage" data-pos="46% 70%" data-cap="Restoran Asam Pedas|Makan tepi sungai" data-kcap="s4.cap">
+        <div class="badge fadeup"><b>04</b><span class="eyebrow" data-k="s4.e">Peringkat / Merasa</span></div>
+        <h3 class="rv"><span class="ln"><span data-k="s4.h1">Pulang melalui</span></span><span class="ln"><span data-k="s4.h2">dapur kampung.</span></span></h3>
+        <p class="fadeup" data-k="s4.p">Perjalanan berakhir di restoran atas tiang dengan sepinggan asam pedas ikan dan pemandangan sungai menjelang senja.</p>
+        <ul class="fadeup"><li data-k="s4.l1">Asam pedas ikan</li><li data-k="s4.l2">Makan tepi sungai</li><li data-k="s4.l3">Buah tangan tempatan</li></ul>
+      </div>
+    </div>
+    <div class="pcol">
+      <div class="pcard" id="pcard" role="img" aria-label="Foto peringkat perjalanan pengunjung" data-ka="pc.alt">
+        <div class="lay" data-i="0"></div>
+        <div class="cap" id="pcap">Jeti Sungai Melayu<br>Tempat berlepas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"></div>
+
+<section id="band">
+  <div class="img" role="img" aria-label="Panorama sungai berhutan bakau dengan boat pelancong" data-ka="bd.alt"></div>
+  <div class="shade"></div>
+  <div class="wash"></div>
+  <div class="visit fadeup">
+    <div class="eyebrow" data-k="v.e">Waktu operasi</div>
+    <div class="hrs" data-k="v.hrs">09.00–16.30</div>
+    <p class="sub" data-k="v.sub">Setiap hari, Isnin hingga Ahad</p>
+    <ul class="days">
+      <li data-d="1"><span aria-hidden="true">Isn</span><span class="sr">Isnin 09.00–16.30</span></li>
+      <li data-d="2"><span aria-hidden="true">Sel</span><span class="sr">Selasa 09.00–16.30</span></li>
+      <li data-d="3"><span aria-hidden="true">Rab</span><span class="sr">Rabu 09.00–16.30</span></li>
+      <li data-d="4"><span aria-hidden="true">Kha</span><span class="sr">Khamis 09.00–16.30</span></li>
+      <li data-d="5"><span aria-hidden="true">Jum</span><span class="sr">Jumaat 09.00–16.30</span></li>
+      <li data-d="6"><span aria-hidden="true">Sab</span><span class="sr">Sabtu 09.00–16.30</span></li>
+      <li data-d="0"><span aria-hidden="true">Ahd</span><span class="sr">Ahad 09.00–16.30</span></li>
+    </ul>
+    <p class="now" id="now"><i></i><span><span id="nowT" data-k="now.daily">Buka setiap hari</span><small data-k="v.tz">Waktu tempatan (GMT+8)</small></span></p>
+    <a class="wa-big" href="https://wa.me/601167796693" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-k="v.wa">Hubungi melalui WhatsApp</span></a>
+    <p class="num">+60 11-6779 6693</p>
+  </div>
+  <h2 class="rv"><span class="ln"><span data-k="bd.h1">Sungai Melayu</span></span><span class="ln"><span data-k="bd.h2">Hidup bersama bakau</span></span></h2>
+  <div class="st fadeup"><b>4</b><span data-k="bd.st">PENGALAMAN UTAMA</span></div>
+</section>
+
+<!-- location: map drawn from OpenStreetMap data, centred on 1.4547888, 103.6913393 (1 unit = 1.25 m) -->
+<section id="loc">
+  <div class="map">
+    <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Peta lokasi Eco pelancongan Sungai Melayu di tepi Sungai Melayu, Iskandar Puteri, Johor" data-ka="loc.alt">
+      <defs>
+        <pattern id="mgv" width="46" height="38" patternUnits="userSpaceOnUse"><path d="M6 15q5-9 10 0M11 11v8M29 33q5-9 10 0M34 29v8M31 9q3-5 6 0M8 32q3-5 6 0" fill="none" stroke="#75876A" stroke-width="1.5" stroke-linecap="round"/></pattern>
+        <path id="w1" d="M1230 930l-451 0l2 -5l32 -19l17 -5l7 -10l27 -13l9 -1l21 -7l7 -5l11 -13l21 -17l38 -21l68 -45l32 -36l17 -24l11 -9l20 -25l6 -16l7 -29l-2 -83l-3 -30l-28 -38l-33 -18l-28 -3l-30 2l-35 5l-34 -2l-23 3l-32 1l-1 9l-7 0l-12 -11l-46 9l-88 -9l-7 0l7 16l-5 17l-15 22l-5 -4l0 -8l10 -24l-9 -19l-15 -4l-29 -3l-47 -19l-21 -16l52 -148l89 17l61 -9l13 -26l15 -9l14 22l50 -31l63 -43l29 -26l20 9l65 -28l135 -49l30 -5l0 833z"/><path id="w2" d="M37 -30l-7 22l-10 18l-8 25l-25 47l-17 24l0 40l23 -28l25 -38l30 -53l25 -57l104 0l9 13l22 52l-21 24l-8 2l-17 -4l-9 1l-21 10l-3 14l54 -2l25 -10l17 4l9 24l36 65l-4 18l15 19l24 -1l83 90l51 47l23 17l9 9l-12 10l33 22l12 -16l90 45l52 -148l-96 -31l-75 -68l-74 -206z"/><path id="w3" d="M588 418L606 429L656 277L636 272z"/>
+        <path id="shore" d="M774 941l7 -16l32 -19l17 -5l7 -10l27 -13l9 -1l21 -7l7 -5l11 -13l21 -17l38 -21l68 -45l32 -36l17 -24l11 -9l20 -25l6 -16l7 -29l-2 -83l-3 -30l-28 -38l-33 -18l-28 -3l-30 2l-35 5l-34 -2l-23 3l-32 1l-1 9l-7 0l-12 -11l-46 9l-88 -9l-7 0l7 16l-5 17l-15 22l-5 -4l0 -8l10 -24l-9 -19l-15 -4l-29 -3l-47 -19l-21 -16M646 275l89 17l61 -9l13 -26l15 -9l14 22l50 -31l63 -43l29 -26l20 9l65 -28l135 -49l84 -13M51 -74l-21 66l-10 18l-8 25l-25 47l-28 40M-53 169l24 -25l22 -26l25 -38l30 -53l40 -89M157 -61l29 44l22 52l-21 24l-8 2l-17 -4l-9 1l-21 10l-3 14l54 -2l25 -10l17 4l9 24l36 65l-4 18l15 19l24 -1l83 90l51 47l23 17l9 9l-12 10l33 22l12 -16l90 45M646 275l-96 -31l-75 -68l-80 -221"/>
+        <path id="rv" d="M424 214C486 290 566 330 668 350S880 366 1010 352"/>
+        <clipPath id="wc"><use href="#w1"/><use href="#w2"/><use href="#w3"/></clipPath>
+      </defs>
+      <path d="M1070 546l40 34l-49 64l6 14l-46 36l-44 -51l-92 40l-11 15l-4 22l71 41l-40 50l-53 -53l-45 24l12 33l-28 5l-44 -94l-75 18l-59 -2l-46 -98l18 -12l108 -42l-8 -27l63 -25l27 -10l6 103l7 35l286 -120zM455 699l68 -4l25 38l8 57l-19 22l-56 17l-7 -32l-27 -5l-1 -64l9 -29zM1017 546l3 -11l32 3l27 -49l-35 -16l-33 -1l-35 7l-3 21l18 6l1 29l25 11z" fill="#E4D8C9"/>
+      <path d="M-30 180l72 -92l62 -118l22 0l27 28l25 31l23 13l-14 17l-8 2l-17 -4l-9 1l-21 10l-3 14l54 -2l25 -10l17 4l9 24l36 65l-4 18l15 19l24 -1l62 67l-24 36l-60 5l-27 26l-14 37l-44 6l-52 -62l-67 -20l-56 31l-31 115l10 179l-21 28l-11 62z" fill="#D5D5BC"/>
+      <path d="M-30 -30l0 210l72 -92l62 -118l22 0l27 28l25 31l23 13l7 -7l-22 -52l-9 -13zM1230 -30l-307 0l-148 58l-30 -58l-344 0l74 206l75 68l96 31l89 17l61 -9l13 -26l15 -9l14 22l50 -31l63 -43l29 -26l20 9l65 -28l135 -49l30 -5zM396 882l58 -42l6 21l40 -8l-2 -21l40 -17l33 -11l-4 -32l2 -11l40 1l7 29l7 33l30 8l27 4l38 20l-11 46l16 28l2 0l-333 0l4 -48zM718 524l28 -1l0 -17l19 -3l1 -24l36 11l-2 16l6 21l47 -5l3 -25l81 -2l25 -4l11 -26l-34 -2l-23 3l-32 1l-1 9l-7 0l-12 -11l-46 9l-88 -9l-7 0l7 16l-5 17l-10 15l3 11zM1086 477l14 14l12 19l7 23l3 21l1 89l-6 22l-12 21l9 5l14 -17l13 -36l-3 -34l3 -41l-6 -54l-12 -12l-6 -11l-24 -18l-7 9z" fill="#C3CAA8"/>
+      <path d="M-30 -30l0 210l72 -92l62 -118l22 0l27 28l25 31l23 13l7 -7l-22 -52l-9 -13zM1230 -30l-307 0l-148 58l-30 -58l-344 0l74 206l75 68l96 31l89 17l61 -9l13 -26l15 -9l14 22l50 -31l63 -43l29 -26l20 9l65 -28l135 -49l30 -5zM396 882l58 -42l6 21l40 -8l-2 -21l40 -17l33 -11l-4 -32l2 -11l40 1l7 29l7 33l30 8l27 4l38 20l-11 46l16 28l2 0l-333 0l4 -48zM718 524l28 -1l0 -17l19 -3l1 -24l36 11l-2 16l6 21l47 -5l3 -25l81 -2l25 -4l11 -26l-34 -2l-23 3l-32 1l-1 9l-7 0l-12 -11l-46 9l-88 -9l-7 0l7 16l-5 17l-10 15l3 11zM1086 477l14 14l12 19l7 23l3 21l1 89l-6 22l-12 21l9 5l14 -17l13 -36l-3 -34l3 -41l-6 -54l-12 -12l-6 -11l-24 -18l-7 9zM-30 180l72 -92l62 -118l22 0l27 28l25 31l23 13l-14 17l-8 2l-17 -4l-9 1l-21 10l-3 14l54 -2l25 -10l17 4l9 24l36 65l-4 18l15 19l24 -1l62 67l-24 36l-60 5l-27 26l-14 37l-44 6l-52 -62l-67 -20l-56 31l-31 115l10 179l-21 28l-11 62z" fill="url(#mgv)"/>
+      <g fill="#CAD3C1" stroke="#CAD3C1" stroke-width="1.5"><use href="#w1"/><use href="#w2"/><use href="#w3"/></g>
+      <g clip-path="url(#wc)" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#shore" stroke="#B4C0AB" stroke-width="84"/><use href="#shore" stroke="#C5CFBC" stroke-width="81.4"/><use href="#shore" stroke="#A9B7A1" stroke-width="54"/><use href="#shore" stroke="#C0CBB7" stroke-width="51.4"/><use href="#shore" stroke="#9DAD96" stroke-width="27"/><use href="#shore" stroke="#BAC6B1" stroke-width="24.4"/></g>
+      <use href="#shore" fill="none" stroke="#5F705B" stroke-width="2.6" stroke-linejoin="round"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M328 991l-103 -81l-75 -15l-78 -10l-17 -23M6 862l20 34M26 896l20 34M55 862l-5 -23M362 408l5 2M370 404l0 -18l2 -2l30 -1l3 2l1 52l-1 1l-47 0l0 -4l12 -30M367 410l39 0M370 399l35 0M479 432l-4 -23" stroke="#A79F90" stroke-width="2"/>
+        <path d="M986 603l20 -18l18 -9l21 -7l20 -5l6 0l10 7l3 6l5 47l-9 28l-15 36l-13 26l-5 6l-8 4l-35 16l-86 61l-40 33l-13 8l-14 5l-51 16l-15 2l-10 0l-53 -26l-30 -10l-17 -6l-37 -4l-5 -1l-2 -4l-2 -5l-2 -47l-1 -5l-4 -3l-6 -2l-7 -1l-11 1l-33 -1M363 404l3 -9l-1 -18l3 -9l14 -11l19 -12l14 -16M428 606l83 4l22 -6M347 381l-1 -19l-2 -13l1 -8l3 -6l4 -6l10 -7l14 -19M748 704l12 30l5 7l12 14l10 36l9 19M601 466l11 -19M611 449l28 13M107 734l228 1M532 426l-10 -3l-12 -1l-13 3l-13 4l-20 11l-36 23l-5 2l-8 0l-17 -4M587 710l21 -3l52 -1M587 710l-37 -53l-7 -14M562 737l9 -8l16 -19M390 737l8 11l6 6l8 4l6 1l38 -1l60 4M533 604l3 -9l65 -129M543 643l-10 -39M601 466l-17 -11l-52 -29M398 461l-58 -3M748 704l15 -2M727 704l21 0M516 762l4 -1l27 -12M565 751l-18 -2M547 749l15 -12M363 404l-11 -12l-4 -5l-1 -6M335 735l48 0l7 2M918 801l-104 -91l-9 -17M799 533l2 5l5 46l-2 72l2 12l6 23M799 533l-8 -2l-14 1l-4 1l-12 10l-3 4l-1 6l0 31l10 52l3 10l3 12l4 40M727 704l-9 -75l-16 -62M775 865l-47 -107l-16 -54M1034 526l17 -23l4 -11l0 -6l-2 -7l-6 -3l-8 2l-4 5M862 671l-1 -14l-3 -8l0 -10l-5 -16l-1 -16l4 -23l3 -30l0 -19l-2 -3l-6 -1M799 533l18 -4l22 0l12 2M660 706l67 -2M763 702l49 -11M390 737l5 -3l27 -9l17 -3l33 1M1034 526l-2 -31l3 -12M812 691l50 -20l34 -15l83 -47l7 -6M930 637l-1 -14l2 -16l-1 -14M986 603l15 -31l18 -20l5 -13l10 -13M1029 533l-15 -3l-4 -3l-10 -22M418 759l-6 10l-1 8l0 3l7 7l13 4l40 4l35 0l10 -6l1 -8l-1 -19M391 310l41 32l7 8" stroke="#8A8375" stroke-width="4"/>
+        <path d="M77 843l127 -7l64 9l81 -2M208 774l-78 2l-48 -10M452 -56l-44 29M-9 883l15 -21M297 545l-135 122l-25 27l-30 40M340 458l23 -54M340 458l-30 69l-6 11l-7 7M6 862l19 -23M25 839l57 -73M50 839l-25 0M50 839l27 4M82 766l25 -32M316 794l19 -15M349 843l-33 -49M335 779l0 -44M316 794l-108 -20M-46 915l19 -12l18 -20" stroke="#8A8375" stroke-width="9"/><path d="M77 843l127 -7l64 9l81 -2M208 774l-78 2l-48 -10M452 -56l-44 29M-9 883l15 -21M297 545l-135 122l-25 27l-30 40M340 458l23 -54M340 458l-30 69l-6 11l-7 7M6 862l19 -23M25 839l57 -73M50 839l-25 0M50 839l27 4M82 766l25 -32M316 794l19 -15M349 843l-33 -49M335 779l0 -44M316 794l-108 -20M-46 915l19 -12l18 -20" stroke="#F6F0E6" stroke-width="5"/>
+        <path d="M613 442l18 -38M627 457l5 -7l23 -45" stroke="#1F2620" stroke-width="5"/>
+      </g>
+      <text class="lb"><textPath href="#rv" startOffset="10">Sungai Melayu</textPath></text>
+      <text class="lb g" x="800" y="150" text-anchor="middle" data-k="loc.m">Hutan bakau</text>
+    </svg>
+    <div class="pin" aria-hidden="true"><i></i><span data-k="loc.pin">Eco pelancongan Sungai Melayu</span></div>
+    <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+  </div>
+  <div class="loc-t">
+    <div class="eyebrow fadeup" data-k="loc.e">Lokasi</div>
+    <h2 class="rv"><span class="ln"><span data-k="loc.h1">Jumpa kami</span></span><span class="ln"><span data-k="loc.h2">di tepi sungai.</span></span></h2>
+    <p class="fadeup" data-k="loc.p">Kami berada di sebelah restoran asam pedas, berdekatan klinik desa di Kampung Sungai Melayu, Iskandar Puteri.</p>
+    <div class="coord fadeup">
+      <div><span class="eyebrow" data-k="loc.c">Koordinat</span><b>1.45479, 103.69134</b><small>1°27′17.2″ N&nbsp; 103°41′28.8″ E</small></div>
+      <button type="button" id="copyXY" data-k="loc.copy">Salin</button>
+    </div>
+    <div class="cta fadeup">
+      <a class="btn" href="https://maps.app.goo.gl/LXcWDRscQLMuw11d9" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-k="loc.g">Buka di Google Maps</span></a>
+      <a class="sec" href="https://www.waze.com/ul?ll=1.4547888%2C103.6913393&amp;navigate=yes" target="_blank" rel="noopener"><i></i><span data-k="loc.w">Buka di Waze</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div><b>Kampung Sungai Melayu</b><span data-k="f.tag">Eco pelancongan bakau di kampung nelayan tepi sungai.</span></div>
+  <div class="fr">
+    <a href="https://wa.me/601167796693" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp +60 11-6779 6693</a>
+    <span data-k="f.hrs">Buka setiap hari, 9.00 pagi – 4.30 petang</span>
+    <address><span class="eyebrow" data-k="f.al">Alamat</span><a href="https://maps.app.goo.gl/LXcWDRscQLMuw11d9" target="_blank" rel="noopener" data-k="f.addr">Eco pelancongan Sungai Melayu<br>Sebelah Restoran Asam Pedas<br>(berdekatan klinik desa)<br>Jalan Kampung Sungai Melayu,<br>Kampung Sungai Melayu,<br>79503 Iskandar Puteri, Johor</a></address>
+  </div>
+</footer>
+
+<button class="cue" id="cue" type="button" aria-label="Tatal ke bawah">
+  <span class="rg" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 34 34"><circle class="tr" cx="17" cy="17" r="14"/><circle class="pg" cx="17" cy="17" r="14"/></svg>
+    <span class="ar"><svg class="chev" viewBox="0 0 16 16"><path d="M8 3v9M4 8.5 8 12.5l4-4"/></svg></span>
+  </span>
+  <span class="t">Tatal ke bawah</span>
+</button>
+
+<!-- decoder worker: fetch (streamed) -> mp4box demux -> VideoDecoder -> 4 JPEG encoder workers -->
+<script type="text/worker" id="wDecode">
+let ENC_SRC = '', W = 1600, H = 900;
+self.onmessage = (e) => {
+  const d = e.data;
+  ENC_SRC = d.enc; W = d.w; H = d.h;
+  // start the download first, so it runs while the demuxer library loads
+  let resP = null;
+  try { resP = fetch(d.url, { mode: 'cors' }); resP.catch(() => {}); } catch (err) { resP = null; }
+  try { importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js'); }
+  catch (err) { postMessage({ err: 'mp4box: ' + err }); return; }
+  if (typeof VideoDecoder === 'undefined' || typeof OffscreenCanvas === 'undefined') { postMessage({ err: 'no WebCodecs' }); return; }
+  run(resP || fetch(d.url, { mode: 'cors' })).catch((err) => postMessage({ err: String(err) }));
+};
+
+function description(file, id) {
+  const trak = file.getTrackById(id);
+  for (const entry of trak.mdia.minf.stbl.stsd.entries) {
+    const box = entry.avcC || entry.hvcC || entry.vpcC || entry.av1C;
+    if (box) {
+      const s = new DataStream(undefined, 0, DataStream.BIG_ENDIAN);
+      box.write(s);
+      return new Uint8Array(s.buffer, 8);
+    }
+  }
+}
+
+async function run(resP) {
+  const res = await resP;
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+
+  const encs = [];
+  let submitted = 0, returned = 0, decoded = 0, next = 0, allIn = false, flushing = false, finished = false, sentDone = false;
+  const samples = [];
+
+  const checkDone = () => {
+    if (finished && !sentDone && returned >= decoded) { sentDone = true; postMessage({ done: true }); }
+  };
+  function makeEncoders() {
+    const encURL = URL.createObjectURL(new Blob([ENC_SRC], { type: 'text/javascript' }));
+    for (let k = 0; k < 4; k++) {
+      const w = new Worker(encURL);
+      w.onmessage = (ev) => {
+        const m = ev.data;
+        postMessage(m.blob ? { i: m.i, blob: m.blob } : { i: m.i, miss: true });
+        returned++;
+        pump(); checkDone();
+      };
+      w.postMessage({ init: true, w: W, h: H });
+      encs.push(w);
+    }
+  }
+
+  const dec = new VideoDecoder({
+    output: (frame) => {
+      const i = decoded++;
+      createImageBitmap(frame, { resizeWidth: W, resizeHeight: H, resizeQuality: 'high' })
+        .then((bmp) => { frame.close(); encs[i % 4].postMessage({ i, bmp }, [bmp]); })
+        .catch(() => { frame.close(); postMessage({ i, miss: true }); returned++; checkDone(); })
+        .finally(pump);
+    },
+    error: (err) => postMessage({ err: String(err) })
+  });
+  dec.addEventListener('dequeue', () => pump());
+
+  function pump() {
+    while (next < samples.length && (submitted - returned) < 16 && dec.decodeQueueSize <= 6) {
+      const s = samples[next++];
+      dec.decode(new EncodedVideoChunk({
+        type: s.is_sync ? 'key' : 'delta',
+        timestamp: 1e6 * s.cts / s.timescale,
+        duration: 1e6 * s.duration / s.timescale,
+        data: s.data
+      }));
+      s.data = null;
+      submitted++;
+    }
+    if (allIn && next >= samples.length && !flushing) {
+      flushing = true;
+      dec.flush().then(() => { finished = true; checkDone(); }).catch((err) => postMessage({ err: String(err) }));
+    }
+  }
+
+  const file = MP4Box.createFile();
+  let trackId = null;
+  file.onError = (err) => postMessage({ err: 'demux: ' + err });
+  file.onReady = (info) => {
+    const t = info.videoTracks[0];
+    if (!t) { postMessage({ err: 'no video track' }); return; }
+    trackId = t.id;
+    const vw = t.track_width || (t.video && t.video.width), vh = t.track_height || (t.video && t.video.height);
+    if (vw && vh) H = Math.max(2, Math.round(W * vh / vw / 2) * 2);   // same aspect as the clip, never stretched
+    makeEncoders();
+    const trak = file.getTrackById(t.id);
+    const sd = trak.samples && trak.samples[0] && trak.samples[0].duration;
+    const fps = sd ? t.timescale / sd : t.nb_samples * t.timescale / t.duration;
+    postMessage({ meta: { fps, frames: t.nb_samples, width: vw, height: vh } });
+    dec.configure({
+      codec: t.codec,
+      codedWidth: t.video ? t.video.width : t.track_width,
+      codedHeight: t.video ? t.video.height : t.track_height,
+      description: description(file, t.id),
+      optimizeForLatency: false
+    });
+    file.setExtractionOptions(t.id, null, { nbSamples: 24 });   // hand over frames in small batches while the file downloads
+    file.start();
+  };
+  file.onSamples = (id, user, list) => { for (const s of list) samples.push(s); pump(); };
+
+  // feed the demuxer as the bytes arrive (the clip keeps its index at the front)
+  let off = 0;
+  const feed = (u8) => {
+    const ab = u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
+    ab.fileStart = off; off += ab.byteLength;
+    file.appendBuffer(ab);
+  };
+  if (res.body && res.body.getReader) {
+    const rd = res.body.getReader();
+    for (;;) { const r = await rd.read(); if (r.done) break; feed(r.value); }
+  } else {
+    feed(new Uint8Array(await res.arrayBuffer()));
+  }
+  file.flush();
+  if (trackId === null) throw new Error('track not ready');
+  allIn = true;
+  pump();
+}
+</script>
+
+<script type="text/worker" id="wEncode">
+let cv = null, cx = null;
+self.onmessage = async (e) => {
+  const d = e.data;
+  if (d.init) { cv = new OffscreenCanvas(d.w, d.h); cx = cv.getContext('2d'); return; }
+  try {
+    cx.drawImage(d.bmp, 0, 0, cv.width, cv.height);
+    d.bmp.close();
+    postMessage({ i: d.i, blob: await cv.convertToBlob({ type: 'image/jpeg', quality: .88 }) });
+  } catch (err) { postMessage({ i: d.i, blob: null }); }
+};
+</script>
+
+<script>
+{
+/* ---------- assets (swap files here; names without extension get .webp, or .jpg on old browsers) ---------- */
+const ASSETS = {
+  // hero still (first frame of the clip) is set in the HTML: assets/plate-v2.webp + .jpg
+  plateEnd: 'assets/plate-end-v2',    // last frame, shown only if the browser cannot decode the clip
+  band:     'assets/band',            // 21:9 panorama
+  gallery: ['assets/g1-lorong-bakau', 'assets/g2-dataran-jeti', 'assets/g3-warung-panggung', 'assets/g4-kampung-nelayan'],
+  process: ['assets/p1-jeti', 'assets/p2-lorong-bakau', 'assets/p3-angkat-bubu-v2', 'assets/p4-asam-pedas'],
+  build:    'assets/build-v3.mp4'     // hero scroll-scrub video (8 s, 24 fps, 1920x1080)
+};
+
+/* hero clip: which second of the video each point of the hero scroll shows.
+   0-1.6 s sketch becomes the dusk photo, 2-3.7 s the camera rises, 3.7-8 s aerial view of the village. */
+const CLIP = {
+  keys: [[0, 0], [.42, 2.0], [.62, 3.8], [1, 7.6]],   // [hero progress, seconds]
+  mob: [.70, .50, 1.8, 3.8]                          // phones: framing x from .70 to .50 while the camera rises
+};
+
+/* ---------- opening hours (index = day of week: 0 Sunday ... 6 Saturday) ---------- */
+const HOURS = [
+  ['09.00', '16.30'], ['09.00', '16.30'], ['09.00', '16.30'], ['09.00', '16.30'],
+  ['09.00', '16.30'], ['09.00', '16.30'], ['09.00', '16.30']
+];
+const TZ = 'Asia/Kuala_Lumpur';
+
+/* ---------- languages ---------- */
+const DEFAULT_LANG = 'ms';            // shown on a first visit; change to 'ms' or 'en' if wanted
+const LANG_INFO = { id: ['ID', 'Bahasa Indonesia'], ms: ['BM', 'Bahasa Malaysia'], en: ['EN', 'English'] };
+const I18N = {
+  id: {
+    'title': 'Kampung Sungai Melayu — Ekowisata Bakau',
+    'nav.aria': 'Navigasi utama', 'nav.exp': 'Pengalaman', 'nav.about': 'Tentang', 'nav.dest': 'Destinasi', 'nav.visit': 'Kunjungi', 'nav.plan': 'Rencanakan Kunjungan',
+    'lang.label': 'Bahasa',
+    'hero.alt': 'Sketsa jeti Kampung Sungai Melayu di tepi sungai berhutan bakau',
+    'a.p': 'Ekowisata Sungai Melayu. Lorong hutan bakau, perahu, dan restoran asam pedas yang diwariskan turun‑temurun.',
+    'a.l1': 'Akar bakau,', 'a.l2': 'arus sungai —', 'a.wa': 'Chat via WhatsApp', 'a.map': 'Lokasi di Google Maps', 'a.hrs': 'Buka setiap hari 09.00–16.30',
+    'b.p': 'Dari jeti kampung hingga ke dalam lorong bakau, nelayan dan pemandu setempat mengajak Anda mengenal sungai yang menghidupi mereka.',
+    'b.l1': '— dan kampung', 'b.l2': 'yang tetap hidup.', 'b.plan': 'Rencanakan Kunjungan', 'b.dest': 'Lihat Destinasi',
+    'pr.h1': 'Hidup dari sungai,', 'pr.h2a': 'dan masih terjaga', 'pr.h2b': 'hari ini.',
+    'pr.p': 'Sekilas wajah kampung nelayan di tepi sungai: lorong bakau, rumah panggung, dan dapur asam pedas. Setiap pengalaman dijalani bersama pemandu dan nelayan setempat yang tumbuh mengikuti pasang surut.',
+    'st1b': 'Hutan bakau', 'st1s': 'Ekosistem pasang surut', 'st2b': 'Perahu', 'st2s': 'Dipandu warga setempat',
+    'st3b': 'Pinto ketam', 'st3s': 'Kearifan nelayan', 'st4b': 'Asam pedas', 'st4s': 'Rasa khas kampung',
+    'g.dest': 'Destinasi', 'g.lab': 'Pengalaman', 'g.more': 'Lihat Detail →', 'g.prev': 'Sebelumnya', 'g.next': 'Berikutnya',
+    'g1.t': 'Lorong\nBakau', 'g1.v': 'Susur perahu', 'g1.p': 'Perahu menyusuri lorong hijau di bawah lengkung dahan bakau. Saat air surut, akar-akar penyangga terlihat jelas di sepanjang tebing.',
+    'g2.t': 'Dataran\nJeti', 'g2.v': 'Panorama senja', 'g2.p': 'Kanopi berbentuk payung di atas tiang-tiang lengkung menjadi titik kumpul sebelum naik perahu, sekaligus tempat menunggu matahari terbenam.',
+    'g3.t': 'Restoran\nAsam Pedas', 'g3.v': 'Kuliner tepi sungai', 'g3.p': 'Rumah makan di atas tiang menyajikan asam pedas ikan dengan pemandangan sungai, dari siang hingga lampu-lampu mulai menyala.',
+    'g4.t': 'Kampung\nNelayan', 'g4.v': 'Jelajah kampung', 'g4.p': 'Rumah panggung, perahu yang ditambat, dan keseharian nelayan yang masih mengikuti irama pasang surut sungai.',
+    'pc.h1': 'Dari jeti hingga meja makan,', 'pc.h2a': 'mengikuti', 'pc.h2b': 'arus pasang surut.',
+    'pc.p': 'Setiap kunjungan berjalan mengikuti ritme sungai: berangkat dari jeti, masuk ke hutan bakau, belajar dari nelayan, lalu pulang lewat dapur kampung.',
+    'pc.alt': 'Foto tahap perjalanan pengunjung',
+    's1.e': 'Tahap / Tiba', 's1.h1': 'Semua bermula', 's1.h2': 'di jeti kampung.',
+    's1.p': 'Pengunjung mendaftar, mengenakan jaket pelampung, dan mendengarkan pengarahan singkat tentang sungai serta aturan selama berada di perahu.',
+    's1.l1': 'Pendaftaran', 's1.l2': 'Jaket pelampung', 's1.l3': 'Pengarahan keselamatan', 's1.cap': 'Jeti Sungai Melayu|Titik keberangkatan',
+    's2.e': 'Tahap / Menyusur', 's2.h1': 'Masuk ke lorong', 's2.h2': 'hutan bakau.',
+    's2.p': 'Perahu melambat di bawah kanopi. Pemandu menunjukkan akar penyangga, jejak ketam, dan peran bakau dalam menahan abrasi tepian sungai.',
+    's2.l1': 'Susur sungai', 's2.l2': 'Mengenal bakau', 's2.l3': 'Pengamatan satwa', 's2.cap': 'Lorong Bakau|Susur perahu',
+    's3.e': 'Tahap / Belajar', 's3.h1': 'Belajar dari', 's3.h2': 'tangan nelayan.',
+    's3.p': 'Mengangkat pinto ketam bersama nelayan setempat dan melihat langsung bagaimana kampung hidup selaras dengan pasang surut.',
+    's3.l1': 'Pinto ketam', 's3.l2': 'Cerita nelayan', 's3.l3': 'Kearifan lokal', 's3.cap': 'Kampung Nelayan|Angkat pinto',
+    's4.e': 'Tahap / Mencicip', 's4.h1': 'Pulang lewat', 's4.h2': 'dapur kampung.',
+    's4.p': 'Perjalanan ditutup di rumah makan panggung dengan sepiring asam pedas ikan dan pemandangan sungai menjelang senja.',
+    's4.l1': 'Asam pedas ikan', 's4.l2': 'Makan tepi sungai', 's4.l3': 'Oleh-oleh lokal', 's4.cap': 'Restoran Asam Pedas|Makan tepi sungai',
+    'bd.alt': 'Panorama sungai berhutan bakau dengan perahu wisata',
+    'v.e': 'Jam buka', 'v.hrs': '09.00–16.30', 'v.sub': 'Setiap hari, Senin sampai Minggu', 'v.tz': 'Waktu setempat (GMT+8)', 'v.wa': 'Hubungi via WhatsApp',
+    'now.daily': 'Buka setiap hari', 'now.open': 'Buka sekarang · tutup pukul {t}', 'now.before': 'Sedang tutup · buka hari ini pukul {t}', 'now.after': 'Sedang tutup · buka besok pukul {t}',
+    'days.s': ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'], 'days.f': ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
+    'bd.h1': 'Sungai Melayu', 'bd.h2': 'Hidup bersama bakau', 'bd.st': 'PENGALAMAN UTAMA',
+    'f.tag': 'Ekowisata bakau di kampung nelayan tepi sungai.', 'f.hrs': 'Buka setiap hari, 09.00–16.30',
+    'cue.down': 'Gulir ke bawah', 'cue.keep': 'Terus gulir', 'cue.proof': 'Gulir ke destinasi', 'cue.gal': 'Destinasi {n} / 4 · terus gulir',
+    'cue.galEnd': 'Lanjut ke perjalanan', 'cue.proc': 'Tahap {n} / 4 · terus gulir', 'cue.procEnd': 'Lanjut ke jam buka', 'cue.top': 'Kembali ke atas',
+    'loc.e': 'Lokasi', 'loc.h1': 'Temui kami', 'loc.h2': 'di tepi sungai.',
+    'loc.p': 'Kami berada di sebelah restoran asam pedas, dekat klinik desa di Kampung Sungai Melayu, Iskandar Puteri.',
+    'loc.c': 'Koordinat', 'loc.copy': 'Salin', 'loc.copied': 'Tersalin', 'loc.g': 'Buka di Google Maps', 'loc.w': 'Buka di Waze',
+    'loc.alt': 'Peta lokasi Ekowisata Sungai Melayu di tepi Sungai Melayu, Iskandar Puteri, Johor', 'loc.m': 'Hutan bakau', 'loc.pin': 'Ekowisata Sungai Melayu',
+    'f.al': 'Alamat', 'f.addr': 'Ekowisata Sungai Melayu\nSebelah Restoran Asam Pedas\n(dekat klinik desa)\nJalan Kampung Sungai Melayu,\nKampung Sungai Melayu,\n79503 Iskandar Puteri, Johor',
+    'cue.band': 'Lanjut ke lokasi'
+  },
+  ms: {
+    'title': 'Kampung Sungai Melayu — Eco pelancongan Bakau',
+    'nav.aria': 'Navigasi utama', 'nav.exp': 'Pengalaman', 'nav.about': 'Tentang', 'nav.dest': 'Destinasi', 'nav.visit': 'Lawati', 'nav.plan': 'Rancang Lawatan',
+    'lang.label': 'Bahasa',
+    'hero.alt': 'Lakaran jeti Kampung Sungai Melayu di tepi sungai berhutan bakau',
+    'a.p': 'Eco pelancongan Sungai Melayu. Lorong hutan bakau, boat dan restoran asam pedas warisan turun‑temurun.',
+    'a.l1': 'Akar bakau,', 'a.l2': 'arus sungai —', 'a.wa': 'Chat di WhatsApp', 'a.map': 'Lokasi di Google Maps', 'a.hrs': 'Buka setiap hari, 9 pagi – 4.30 petang',
+    'b.p': 'Dari jeti kampung hingga ke dalam lorong bakau, nelayan dan pemandu tempatan membawa anda mengenali sungai yang menjadi sumber rezeki mereka.',
+    'b.l1': '— dan kampung', 'b.l2': 'yang terus hidup.', 'b.plan': 'Rancang Lawatan', 'b.dest': 'Lihat Destinasi',
+    'pr.h1': 'Hidup daripada sungai,', 'pr.h2a': 'dan masih terpelihara', 'pr.h2b': 'hingga kini.',
+    'pr.p': 'Sekilas wajah kampung nelayan di tepi sungai: lorong bakau, rumah panggung dan dapur asam pedas. Setiap pengalaman dikendalikan bersama pemandu dan nelayan tempatan yang membesar mengikut pasang surut air.',
+    'st1b': 'Hutan bakau', 'st1s': 'Ekosistem pasang surut', 'st2b': 'Boat', 'st2s': 'Dikemudi penduduk tempatan',
+    'st3b': 'Pinto ketam', 'st3s': 'Kearifan nelayan', 'st4b': 'Asam pedas', 'st4s': 'Rasa asli kampung',
+    'g.dest': 'Destinasi', 'g.lab': 'Pengalaman', 'g.more': 'Lihat Butiran →', 'g.prev': 'Sebelumnya', 'g.next': 'Seterusnya',
+    'g1.t': 'Lorong\nBakau', 'g1.v': 'Susur boat', 'g1.p': 'Boat menyusuri lorong hijau di bawah lengkungan dahan bakau. Ketika air surut, akar-akar jangkang kelihatan jelas di sepanjang tebing.',
+    'g2.t': 'Dataran\nJeti', 'g2.v': 'Panorama senja', 'g2.p': 'Kanopi berbentuk payung di atas tiang-tiang melengkung menjadi tempat berkumpul sebelum menaiki boat, juga tempat menanti matahari terbenam.',
+    'g3.t': 'Restoran\nAsam Pedas', 'g3.v': 'Juadah tepi sungai', 'g3.p': 'Restoran di atas tiang menghidangkan asam pedas ikan berlatarkan pemandangan sungai, dari tengah hari hingga lampu-lampu mula menyala.',
+    'g4.t': 'Kampung\nNelayan', 'g4.v': 'Jelajah kampung', 'g4.p': 'Rumah panggung, boat yang ditambat dan kehidupan harian nelayan yang masih mengikut rentak pasang surut sungai.',
+    'pc.h1': 'Dari jeti ke meja makan,', 'pc.h2a': 'mengikut', 'pc.h2b': 'arus pasang surut.',
+    'pc.p': 'Setiap lawatan bergerak mengikut rentak sungai: bertolak dari jeti, masuk ke hutan bakau, belajar daripada nelayan, lalu pulang melalui dapur kampung.',
+    'pc.alt': 'Foto peringkat perjalanan pengunjung',
+    's1.e': 'Peringkat / Tiba', 's1.h1': 'Semuanya bermula', 's1.h2': 'di jeti kampung.',
+    's1.p': 'Pengunjung mendaftar, memakai jaket keselamatan dan mendengar taklimat ringkas tentang sungai serta peraturan semasa berada di atas boat.',
+    's1.l1': 'Pendaftaran', 's1.l2': 'Jaket keselamatan', 's1.l3': 'Taklimat keselamatan', 's1.cap': 'Jeti Sungai Melayu|Tempat berlepas',
+    's2.e': 'Peringkat / Menyusur', 's2.h1': 'Masuk ke lorong', 's2.h2': 'hutan bakau.',
+    's2.p': 'Boat bergerak perlahan di bawah kanopi. Pemandu menunjukkan akar jangkang, kesan jejak ketam dan peranan bakau dalam menahan hakisan tebing sungai.',
+    's2.l1': 'Susur sungai', 's2.l2': 'Mengenali bakau', 's2.l3': 'Memerhati hidupan liar', 's2.cap': 'Lorong Bakau|Susur boat',
+    's3.e': 'Peringkat / Belajar', 's3.h1': 'Belajar daripada', 's3.h2': 'tangan nelayan.',
+    's3.p': 'Angkat pinto ketam bersama nelayan tempatan dan saksikan sendiri bagaimana kampung hidup seiring dengan pasang surut.',
+    's3.l1': 'Pinto ketam', 's3.l2': 'Kisah nelayan', 's3.l3': 'Kearifan tempatan', 's3.cap': 'Kampung Nelayan|Angkat pinto',
+    's4.e': 'Peringkat / Merasa', 's4.h1': 'Pulang melalui', 's4.h2': 'dapur kampung.',
+    's4.p': 'Perjalanan berakhir di restoran atas tiang dengan sepinggan asam pedas ikan dan pemandangan sungai menjelang senja.',
+    's4.l1': 'Asam pedas ikan', 's4.l2': 'Makan tepi sungai', 's4.l3': 'Buah tangan tempatan', 's4.cap': 'Restoran Asam Pedas|Makan tepi sungai',
+    'bd.alt': 'Panorama sungai berhutan bakau dengan boat pelancong',
+    'v.e': 'Waktu operasi', 'v.hrs': '09.00–16.30', 'v.sub': 'Setiap hari, Isnin hingga Ahad', 'v.tz': 'Waktu tempatan (GMT+8)', 'v.wa': 'Hubungi melalui WhatsApp',
+    'now.daily': 'Buka setiap hari', 'now.open': 'Sedang dibuka · tutup pada {t}', 'now.before': 'Sedang ditutup · dibuka hari ini pada {t}', 'now.after': 'Sedang ditutup · dibuka esok pada {t}',
+    'days.s': ['Ahd', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab'], 'days.f': ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'],
+    'bd.h1': 'Sungai Melayu', 'bd.h2': 'Hidup bersama bakau', 'bd.st': 'PENGALAMAN UTAMA',
+    'f.tag': 'Eco pelancongan bakau di kampung nelayan tepi sungai.', 'f.hrs': 'Buka setiap hari, 9.00 pagi – 4.30 petang',
+    'cue.down': 'Tatal ke bawah', 'cue.keep': 'Teruskan menatal', 'cue.proof': 'Tatal ke destinasi', 'cue.gal': 'Destinasi {n} / 4 · teruskan menatal',
+    'cue.galEnd': 'Teruskan ke perjalanan', 'cue.proc': 'Peringkat {n} / 4 · teruskan menatal', 'cue.procEnd': 'Teruskan ke waktu operasi', 'cue.top': 'Kembali ke atas',
+    'loc.e': 'Lokasi', 'loc.h1': 'Jumpa kami', 'loc.h2': 'di tepi sungai.',
+    'loc.p': 'Kami berada di sebelah restoran asam pedas, berdekatan klinik desa di Kampung Sungai Melayu, Iskandar Puteri.',
+    'loc.c': 'Koordinat', 'loc.copy': 'Salin', 'loc.copied': 'Disalin', 'loc.g': 'Buka di Google Maps', 'loc.w': 'Buka di Waze',
+    'loc.alt': 'Peta lokasi Eco pelancongan Sungai Melayu di tepi Sungai Melayu, Iskandar Puteri, Johor', 'loc.m': 'Hutan bakau', 'loc.pin': 'Eco pelancongan Sungai Melayu',
+    'f.al': 'Alamat', 'f.addr': 'Eco pelancongan Sungai Melayu\nSebelah Restoran Asam Pedas\n(berdekatan klinik desa)\nJalan Kampung Sungai Melayu,\nKampung Sungai Melayu,\n79503 Iskandar Puteri, Johor',
+    'cue.band': 'Teruskan ke lokasi'
+  },
+  en: {
+    'title': 'Kampung Sungai Melayu — Mangrove Eco-tourism',
+    'nav.aria': 'Main navigation', 'nav.exp': 'Experiences', 'nav.about': 'About', 'nav.dest': 'Destinations', 'nav.visit': 'Visit', 'nav.plan': 'Plan a Visit',
+    'lang.label': 'Language',
+    'hero.alt': 'Sketch of the Kampung Sungai Melayu jetty on a mangrove-lined river',
+    'a.p': 'Sungai Melayu eco-tourism. Mangrove channels, boats and an asam pedas restaurant handed down through generations.',
+    'a.l1': 'Mangrove roots,', 'a.l2': 'river currents —', 'a.wa': 'Chat on WhatsApp', 'a.map': 'Find us on Google Maps', 'a.hrs': 'Open daily, 9 am – 4:30 pm',
+    'b.p': 'From the village jetty deep into the mangrove channels, local fishermen and guides introduce you to the river that sustains them.',
+    'b.l1': '— and a village', 'b.l2': 'that lives on.', 'b.plan': 'Plan a Visit', 'b.dest': 'See Destinations',
+    'pr.h1': 'Living from the river,', 'pr.h2a': 'and still cared for', 'pr.h2b': 'today.',
+    'pr.p': 'A glimpse of a riverside fishing village: mangrove channels, stilt houses and an asam pedas kitchen. Every experience is led by local guides and fishermen who grew up with the rise and fall of the tide.',
+    'st1b': 'Mangrove forest', 'st1s': 'Tidal ecosystem', 'st2b': 'Boats', 'st2s': 'Steered by locals',
+    'st3b': 'Crab traps', 'st3s': "Fishermen's know-how", 'st4b': 'Asam pedas', 'st4s': "The village's own flavour",
+    'g.dest': 'Destination', 'g.lab': 'Experience', 'g.more': 'See Details →', 'g.prev': 'Previous', 'g.next': 'Next',
+    'g1.t': 'Mangrove\nChannel', 'g1.v': 'Boat cruise', 'g1.p': 'Boats glide along green channels beneath arching mangrove branches. At low tide, the stilt roots stand out all along the banks.',
+    'g2.t': 'Jetty\nPlaza', 'g2.v': 'Sunset views', 'g2.p': 'An umbrella-shaped canopy on curved pillars is the meeting point before boarding, and the place to wait for the sun to set.',
+    'g3.t': 'Asam Pedas\nRestaurant', 'g3.v': 'Riverside food', 'g3.p': 'A restaurant on stilts serves fish asam pedas with river views, from midday until the lights come on.',
+    'g4.t': 'Fishing\nVillage', 'g4.v': 'Village walk', 'g4.p': 'Stilt houses, moored boats and the daily life of fishermen who still follow the rhythm of the tide.',
+    'pc.h1': 'From jetty to dinner table,', 'pc.h2a': 'following', 'pc.h2b': 'the turning tide.',
+    'pc.p': "Every visit follows the river's rhythm: set off from the jetty, head into the mangroves, learn from the fishermen, then head home through the village kitchen.",
+    'pc.alt': 'Photo of the visitor journey step',
+    's1.e': 'Step / Arrive', 's1.h1': 'It all begins', 's1.h2': 'at the village jetty.',
+    's1.p': 'Visitors register, put on life jackets and get a short briefing about the river and the rules on board.',
+    's1.l1': 'Registration', 's1.l2': 'Life jackets', 's1.l3': 'Safety briefing', 's1.cap': 'Sungai Melayu Jetty|Departure point',
+    's2.e': 'Step / Explore', 's2.h1': 'Into the', 's2.h2': 'mangrove forest.',
+    's2.p': 'The boat slows beneath the canopy. Your guide points out the stilt roots, crab tracks and how mangroves protect the riverbank from erosion.',
+    's2.l1': 'River cruise', 's2.l2': 'Meet the mangroves', 's2.l3': 'Wildlife spotting', 's2.cap': 'Mangrove Channel|Boat cruise',
+    's3.e': 'Step / Learn', 's3.h1': 'Learn from', 's3.h2': 'the fishermen.',
+    's3.p': 'Haul crab traps with local fishermen and see first-hand how the village lives in step with the tide.',
+    's3.l1': 'Crab traps', 's3.l2': "Fishermen's stories", 's3.l3': 'Local wisdom', 's3.cap': 'Fishing Village|Hauling traps',
+    's4.e': 'Step / Taste', 's4.h1': 'Home through', 's4.h2': 'the village kitchen.',
+    's4.p': 'The trip ends at the stilt restaurant with a plate of fish asam pedas and river views as dusk falls.',
+    's4.l1': 'Fish asam pedas', 's4.l2': 'Riverside dining', 's4.l3': 'Local souvenirs', 's4.cap': 'Asam Pedas Restaurant|Riverside dining',
+    'bd.alt': 'Panorama of the mangrove-lined river with a tour boat',
+    'v.e': 'Opening hours', 'v.hrs': '9 am – 4:30 pm', 'v.sub': 'Every day, Monday to Sunday', 'v.tz': 'Local time (GMT+8)', 'v.wa': 'Contact us on WhatsApp',
+    'now.daily': 'Open daily', 'now.open': 'Open now · closes at {t}', 'now.before': 'Closed now · opens today at {t}', 'now.after': 'Closed now · opens tomorrow at {t}',
+    'days.s': ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], 'days.f': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    'bd.h1': 'Sungai Melayu', 'bd.h2': 'Living with mangroves', 'bd.st': 'KEY EXPERIENCES',
+    'f.tag': 'Mangrove eco-tourism in a riverside fishing village.', 'f.hrs': 'Open daily, 9:00 am – 4:30 pm',
+    'cue.down': 'Scroll down', 'cue.keep': 'Keep scrolling', 'cue.proof': 'Scroll to destinations', 'cue.gal': 'Destination {n} / 4 · keep scrolling',
+    'cue.galEnd': 'On to the journey', 'cue.proc': 'Step {n} / 4 · keep scrolling', 'cue.procEnd': 'On to opening hours', 'cue.top': 'Back to top',
+    'loc.e': 'Location', 'loc.h1': 'Find us', 'loc.h2': 'by the river.',
+    'loc.p': 'We are next to the asam pedas restaurant, near the village clinic in Kampung Sungai Melayu, Iskandar Puteri.',
+    'loc.c': 'Coordinates', 'loc.copy': 'Copy', 'loc.copied': 'Copied', 'loc.g': 'Open in Google Maps', 'loc.w': 'Open in Waze',
+    'loc.alt': 'Map showing Sungai Melayu eco-tourism beside the Sungai Melayu river, Iskandar Puteri, Johor', 'loc.m': 'Mangroves', 'loc.pin': 'Sungai Melayu Eco-tourism',
+    'f.al': 'Address', 'f.addr': 'Sungai Melayu Eco-tourism\nNext to the Asam Pedas restaurant\n(near the village clinic)\nJalan Kampung Sungai Melayu,\nKampung Sungai Melayu,\n79503 Iskandar Puteri, Johor',
+    'cue.band': 'On to the location'
+  }
+};
+let LANG = DEFAULT_LANG;
+const T = (k) => { const a = I18N[LANG], b = I18N.id; return a && a[k] != null ? a[k] : b[k] != null ? b[k] : k; };
+const fillIn = (s, v) => s.replace(/\{[nt]\}/, v);
+function fmtTime(s) {
+  const [h, m] = s.split('.').map(Number), mm = String(m).padStart(2, '0'), h12 = h % 12 || 12;
+  if (LANG === 'en') return h12 + ':' + mm + (h < 12 ? ' am' : ' pm');
+  if (LANG === 'ms') return h12 + '.' + mm + ' ' + (h < 12 ? 'pagi' : h < 13 ? 'tengah hari' : h < 19 ? 'petang' : 'malam');
+  return s;
+}
+function pickLang() {
+  const norm = (v) => { v = String(v || '').toLowerCase(); return v === 'bm' || v === 'my' ? 'ms' : v; };
+  try { const q = norm(new URLSearchParams(location.search).get('lang')); if (I18N[q]) return q; } catch (e) {}
+  try { const s = norm(localStorage.getItem('ksm-lang')); if (I18N[s]) return s; } catch (e) {}
+  return DEFAULT_LANG;
+}
+
+/* ---------- helpers ---------- */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const easeIO = (x) => .5 - .5 * Math.cos(Math.PI * x);
+const smooth = (x) => x * x * (3 - 2 * x);
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const escH = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mqSmall = matchMedia('(max-width:820px), (orientation:portrait)');
+let small = mqSmall.matches;
+
+/* put every text in the chosen language (hero lines are split into letters afterwards) */
+function applyText(lang) {
+  LANG = I18N[lang] ? lang : DEFAULT_LANG;
+  document.documentElement.lang = LANG;
+  document.title = T('title');
+  $$('[data-k]').forEach((el) => {
+    let v = T(el.dataset.k);
+    if (el.dataset.arg) v += ' ' + el.dataset.arg;
+    if (v.includes('\n')) { el.dataset.t = v; el.innerHTML = v.split('\n').map(escH).join('<br>'); }
+    else { el.textContent = v; if (el.classList.contains('val')) el.dataset.t = v; }
+  });
+  $$('[data-ka]').forEach((el) => el.setAttribute('aria-label', T(el.dataset.ka).replace(/\n/g, ' ')));
+  $$('[data-kalt]').forEach((el) => { el.alt = T(el.dataset.kalt); });
+  $$('[data-kcap]').forEach((el) => { el.dataset.cap = T(el.dataset.kcap); });
+  $$('.days li').forEach((li) => {
+    const d = +li.dataset.d, sp = li.children;
+    sp[0].textContent = T('days.s')[d];
+    sp[1].textContent = T('days.f')[d] + ' ' + T('v.hrs');
+  });
+  $('#copyA h1').setAttribute('aria-label', T('a.l1') + ' ' + T('a.l2'));
+  $('#copyB h2').setAttribute('aria-label', T('b.l1') + ' ' + T('b.l2'));
+  const info = LANG_INFO[LANG];
+  $('#langCode').textContent = info[0];
+  $('#langBtn').setAttribute('aria-label', T('lang.label') + ': ' + info[1]);
+  $$('#langMenu button').forEach((b) => b.setAttribute('aria-current', b.dataset.lang === LANG ? 'true' : 'false'));
+}
+applyText(pickLang());
+
+history.scrollRestoration = 'manual';
+scrollTo(0, 0);
+addEventListener('beforeunload', () => scrollTo(0, 0));
+let touched = false;
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, () => { touched = true; }, { passive: true, once: true }));
+
+/* ---------- image format: WebP where the browser can show it, JPEG otherwise ---------- */
+let EXT = '.webp';
+const photo = (n) => /\.(webp|jpe?g|png|avif)$/i.test(n) || /^https?:/i.test(n) ? n : n + EXT;
+const webpCheck = Promise.race([
+  new Promise((res) => { const t = new Image(); t.onload = () => res(t.width > 0); t.onerror = () => res(false); t.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'; }),
+  new Promise((res) => setTimeout(() => res(true), 400))
+]);
+function setPhoto(el, url, pos) {
+  el.style.backgroundImage = 'url("' + url + '")';
+  if (pos) el.style.backgroundPosition = pos;
+}
+
+/* ---------- smooth scroll ---------- */
+let lenis = null;
+const ls = document.createElement('script');
+ls.src = 'https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';
+ls.onload = () => { if (!reduced && window.Lenis) { try { lenis = new Lenis({ lerp: .09, wheelMultiplier: 1 }); } catch (e) { lenis = null; } } };
+document.head.appendChild(ls);
+function goTo(target, duration) {
+  if (lenis) lenis.scrollTo(target, { duration });
+  else {
+    const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+  }
+}
+$$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+  const t = $(a.getAttribute('href'));
+  if (!t) return;
+  e.preventDefault();
+  goTo(t, 1.2);
+}));
+
+/* ---------- hero: character blur text ---------- */
+function split(block) {
+  $$('.l1, .l2', block).forEach((line) => {
+    const t = line.textContent;
+    line.textContent = '';
+    for (const c of t) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; line.appendChild(s); }
+  });
+}
+const copyA = $('#copyA'), copyB = $('#copyB');
+split(copyA); split(copyB);
+const timers = new Map();
+function charsIn(block, on) {
+  (timers.get(block) || []).forEach(clearTimeout);
+  const list = [];
+  timers.set(block, list);
+  const lines = $$('.l1, .l2', block), fades = $$('.fadeup', block);
+  if (!on || reduced) {
+    lines.forEach((l) => $$('.ch', l).forEach((c) => c.classList.toggle('in', on)));
+    fades.forEach((f) => f.classList.toggle('in', on));
+    return;
+  }
+  lines.forEach((l, li) => $$('.ch', l).forEach((c, i) => list.push(setTimeout(() => c.classList.add('in'), li * 30 + i * 8))));
+  fades.forEach((f, k) => list.push(setTimeout(() => f.classList.add('in'), 120 + k * 120)));
+}
+
+/* ---------- hero: load reveal bars ---------- */
+const plate = $('#heroPlate'), cells = $('#cells'), cellsCx = cells.getContext('2d');
+let introDone = false;
+let GC = small ? 5 : 10, STAG = small ? 90 : 52;
+const BAR = 280;
+const DUR = () => (GC - 1) * STAG + BAR;
+function sizeCells() { cells.width = innerWidth; cells.height = innerHeight; }
+function drawCells(ms) {
+  const W = cells.width, Hh = cells.height;
+  cellsCx.clearRect(0, 0, W, Hh);
+  cellsCx.fillStyle = '#F4EDE4';
+  for (let c = 0; c < GC; c++) {
+    const p = easeIO(clamp((ms - c * STAG) / BAR));
+    if (p < 1) {
+      const x0 = Math.round(c * W / GC), x1 = Math.round((c + 1) * W / GC), y0 = Math.round(p * Hh);
+      cellsCx.fillRect(x0, y0, x1 - x0, Hh - y0);
+    }
+  }
+}
+if (reduced) { cells.style.display = 'none'; introDone = true; }
+else { sizeCells(); drawCells(0); }
+let revealStarted = false;
+function startReveal() {
+  if (revealStarted || reduced) return;
+  revealStarted = true;
+  const dur = DUR();
+  setTimeout(() => {
+    const t0 = performance.now();
+    const step = (now) => { const ms = now - t0; drawCells(ms); if (ms < dur) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }, 150);
+  setTimeout(() => { introDone = true; }, 150 + dur - 250);
+  setTimeout(() => { cells.style.display = 'none'; }, 150 + dur + 100);
+}
+plate.addEventListener('load', startReveal);
+plate.addEventListener('error', startReveal);
+if (plate.complete) startReveal();
+setTimeout(startReveal, 2500);
+
+/* ---------- hero: build clip decode ---------- */
+let FPS = 24, N = 192, D = 8, K = .8;
+const MISS = 'x';
+const build = { slots: [], avail: 0, got: 0, ready: false, done: false, err: false };
+const FW = small ? 1280 : 1600, FH = small ? 720 : 900;
+function clipFailed() {
+  build.err = true; build.done = true;
+  try { cv.style.opacity = 0; plate.style.visibility = ''; canvasOn = false; } catch (e) {}
+}
+try {
+  const src = $('#wDecode').textContent;
+  const worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+  const raw = new URL(ASSETS.build, location.href).href;
+  worker.onmessage = (e) => {
+    const m = e.data;
+    if (m.meta) {
+      FPS = isFinite(m.meta.fps) && m.meta.fps > 0 ? m.meta.fps : 24;
+      N = m.meta.frames > 0 ? m.meta.frames : 192; D = N / FPS; K = D / 10;
+    } else if (m.blob || m.miss) {
+      if (m.blob) { build.slots[m.i] = m.blob; build.got++; } else build.slots[m.i] = MISS;
+      while (build.slots[build.avail]) build.avail++;
+      build.ready = build.got > 4 && build.avail > 4;
+    } else if (m.done) {
+      build.done = true;
+      if (build.got < N * .5) clipFailed();
+      else if (build.avail < N) { N = Math.max(1, build.avail); D = N / FPS; }
+      setTimeout(loadAllPhotos, 300);
+    } else if (m.err) {
+      console.warn('Klip hero tidak dapat diputar:', m.err);
+      if (!build.got) clipFailed();
+      else { build.done = true; N = Math.max(1, build.avail); D = N / FPS; }
+      setTimeout(loadAllPhotos, 300);
+    }
+  };
+  worker.onerror = (e) => { if (!build.got) clipFailed(); else build.done = true; e.preventDefault && e.preventDefault(); };
+  worker.postMessage({ url: raw, enc: $('#wEncode').textContent, w: FW, h: FH });
+} catch (e) { build.err = true; build.done = true; }
+
+/* ImageBitmap cache (kept small: each frame is several MB of memory on phones) */
+const cache = new Map(), pend = new Set();
+let inflight = 0, shownA = -1, shownB = -1;
+const CAP = () => small ? 32 : 64;
+function getBmp(i) { const b = cache.get(i); if (b) { cache.delete(i); cache.set(i, b); } return b; }
+function evict() {
+  while (cache.size > CAP()) {
+    let k = null;
+    for (const key of cache.keys()) if (key !== shownA && key !== shownB) { k = key; break; }
+    if (k === null) break;
+    cache.get(k).close(); cache.delete(k);
+  }
+}
+function want(list) {
+  for (const i of list) {
+    if (inflight >= 6) return;
+    if (i < 0 || i >= build.avail || cache.has(i) || pend.has(i)) continue;
+    const blob = build.slots[i];
+    if (!blob || blob === MISS) continue;
+    inflight++; pend.add(i);
+    createImageBitmap(blob).then((b) => { cache.set(i, b); evict(); })
+      .catch(() => {}).finally(() => { inflight--; pend.delete(i); });
+  }
+}
+
+/* hero canvas */
+const cv = $('#heroCv'), cx = cv.getContext('2d');
+let lastKey = '', canvasOn = false, tShow = 0, lastNow = 0;
+function sizeCv() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);   // sharp on phones and retina screens, capped for speed
+  cv.width = Math.round((cv.clientWidth || innerWidth) * dpr);
+  cv.height = Math.round((cv.clientHeight || innerHeight) * dpr);
+  lastKey = '';
+}
+function anchorX() {
+  if (!small) return .72;
+  const [a0, a1, t0, t1] = CLIP.mob;
+  return a0 + (a1 - a0) * smooth(clamp((tShow - t0) / (t1 - t0)));
+}
+function clipTime(p) {
+  const k = CLIP.keys;
+  for (let i = 1; i < k.length; i++) {
+    if (p <= k[i][0]) return Math.min(D - 1 / FPS, k[i - 1][1] + (k[i][1] - k[i - 1][1]) * (p - k[i - 1][0]) / (k[i][0] - k[i - 1][0]));
+  }
+  return Math.min(D - 1 / FPS, k[k.length - 1][1]);
+}
+function drawHero() {
+  const f = Math.min(tShow * FPS, N - 1);
+  let i0 = Math.floor(f);
+  const a = f - i0;
+  let b0 = getBmp(i0);
+  if (!b0) { for (let j = 1; j < 8 && !b0; j++) { b0 = cache.get(i0 - j); if (b0) i0 -= j; } }
+  if (!b0) return false;
+  const i1 = Math.min(i0 + 1, N - 1);
+  const b1 = a > .01 && i1 !== i0 ? getBmp(i1) : null;
+  const bucket = b1 ? Math.round(a * 12) : 0;
+  const ax = anchorX();
+  const key = i0 + '|' + bucket + '|' + ax.toFixed(3) + '|' + cv.width + 'x' + cv.height;
+  if (key === lastKey) return true;
+  lastKey = key;
+  const cw = cv.width, ch = cv.height, sw = b0.width, sh = b0.height;
+  const s = Math.max(cw / sw, ch / sh), dw = sw * s, dh = sh * s;
+  const dx = (cw - dw) * ax, dy = (ch - dh) * .5;
+  cx.globalAlpha = 1;
+  cx.drawImage(b0, dx, dy, dw, dh);
+  if (b1 && bucket) { cx.globalAlpha = bucket / 12; cx.drawImage(b1, dx, dy, dw, dh); cx.globalAlpha = 1; }
+  shownA = i0; shownB = i1;
+  return true;
+}
+
+const hero = $('#hero'), scrimL = $('.scrimL'), scrimR = $('.scrimR'), heroEnd = $('#heroEnd');
+let heroP = 0, aOn = false, bOn = false;
+function heroFrame(now) {
+  const dt = clamp((now - (lastNow || now)) / 1000, 0, .05);
+  lastNow = now;
+  const r = hero.getBoundingClientRect(), ih = innerHeight;
+  if (r.bottom < -10 || r.top > ih) return;
+  const raw = clamp(-r.top / (r.height - ih));
+  heroP = clamp(raw / .82);
+  const tTarget = clipTime(heroP);
+
+  if (build.ready && !build.err) {
+    const tAvail = build.done ? 99 : (build.avail - 2) / FPS;
+    const tGoal = Math.min(tTarget, tAvail);
+    const step = (tGoal - tShow) * (1 - Math.exp(-9 * dt));
+    tShow += clamp(step, -4 * K * dt, 4 * K * dt);
+    if (Math.abs(tGoal - tShow) < .002) tShow = tGoal;
+
+    // frames to have ready: shown first, then toward the target, a run ahead, a few behind
+    const cur = Math.floor(Math.min(tShow * FPS, N - 1));
+    const tgt = Math.round(Math.min(tGoal * FPS, N - 1));
+    const dir = tgt >= cur ? 1 : -1, ahead = small ? 12 : 24;
+    const list = [cur, cur + 1];
+    for (let i = cur + dir; dir > 0 ? i <= tgt + ahead : i >= tgt - ahead; i += dir) { list.push(i); if (list.length > CAP() - 10) break; }
+    for (let j = 1; j <= 3; j++) list.push(cur - dir * j);
+    want(list);
+    // at the top of the page, keep the first frames warm (never more than the cache holds)
+    if (build.avail >= 30 && inflight < 6 && tShow < .5) want(Array.from({ length: Math.min(48, CAP() - 8) }, (_, i) => i));
+
+    const drawn = tShow > .02 && drawHero();
+    if (drawn && !canvasOn) { canvasOn = true; cv.style.opacity = 1; plate.style.visibility = 'hidden'; }
+    else if (!drawn && canvasOn && tShow <= .02) { canvasOn = false; cv.style.opacity = 0; plate.style.visibility = ''; }
+  }
+  // no WebCodecs (or the clip failed): fade from the sketch to the last frame instead
+  if (build.err && photosReady) {
+    if (!heroEnd.getAttribute('src')) heroEnd.src = photo(ASSETS.plateEnd);
+    heroEnd.style.opacity = smooth(clamp((heroP - .3) / .3)).toFixed(3);
+  }
+
+  // copy A, with the paper-coloured wash behind it on the left
+  const a = 1 - clamp((heroP - .47) / .09);
+  copyA.style.opacity = a;
+  scrimL.style.opacity = a;
+  scrimL.style.visibility = a <= 0 ? 'hidden' : '';
+  copyA.style.filter = a < 1 ? 'blur(' + ((1 - a) * 6).toFixed(2) + 'px)' : '';
+  copyA.style.pointerEvents = a < .3 ? 'none' : '';
+  if (!aOn && introDone && heroP < .44) { aOn = true; charsIn(copyA, true); }
+  else if (aOn && heroP > .56) { aOn = false; charsIn(copyA, false); }
+  // copy B
+  if (!bOn && heroP > .58) { bOn = true; copyB.classList.add('on'); scrimR.classList.add('on'); charsIn(copyB, true); }
+  else if (bOn && heroP <= .58) { bOn = false; copyB.classList.remove('on'); scrimR.classList.remove('on'); charsIn(copyB, false); }
+}
+
+/* ---------- reveal on view (outside the hero) ---------- */
+$$('#proof .stats .fadeup').forEach((el, k) => { el.style.transitionDelay = (k * .08 + .15) + 's'; });
+const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+  if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+}), { threshold: .2 });
+$$('.rv, .fadeup').filter((el) => !el.closest('#hero')).forEach((el) => {
+  if (!el.style.transitionDelay && el.classList.contains('fadeup')) el.style.transitionDelay = '.1s';
+  if (reduced) el.classList.add('in'); else io.observe(el);
+});
+
+/* ---------- gallery ---------- */
+const gal = $('#gallery'), slides = $$('.slide', gal), cards = slides.map((s) => $('.card', s));
+const progFill = $('.prog i', gal);
+let gPitch = 0, gTravel = 0, gActive = -1;
+const GLYPH = '!<>-_\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ', LOWER = 'abcdefghijklmnopqrstuvwxyz';
+const scr = new Map();
+const esc = (c) => c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '&' ? '&amp;' : c;
+function scramble(el, text, dur, glyphs, isTitle) {
+  if (reduced) { el.innerHTML = text.split('\n').map(esc).join('<br>'); return; }
+  const prev = scr.get(el); if (prev) cancelAnimationFrame(prev);
+  const t0 = performance.now(), chars = [...text], total = chars.length;
+  const tick = (now) => {
+    const k = clamp((now - t0) / dur);
+    let html = '';
+    chars.forEach((c, n) => {
+      if (c === '\n') { html += '<br>'; return; }
+      if (c === ' ' || n / total < k * 1.15 - .1 || k >= 1) { html += esc(c); return; }
+      const g = glyphs[Math.floor(Math.random() * glyphs.length)];
+      html += '<span class="gl"' + (isTitle ? ' style="text-shadow:' + ((1 - k) * 3).toFixed(2) + 'px 0 rgba(239,240,233,.35)"' : '') + '>' + esc(g) + '</span>';
+    });
+    el.innerHTML = html;
+    if (k < 1) scr.set(el, requestAnimationFrame(tick)); else scr.delete(el);
+  };
+  scr.set(el, requestAnimationFrame(tick));
+}
+function setActive(a) {
+  if (a === gActive) return;
+  const first = gActive === -1;
+  gActive = a;
+  if (first) return;
+  const s = slides[a], h3 = $('h3', s), val = $('.val', s);
+  scramble(h3, h3.dataset.t, 340, GLYPH, true);
+  if (!val.dataset.t) val.dataset.t = val.textContent;
+  scramble(val, val.dataset.t, 600, LOWER, false);
+}
+function galleryFrame() {
+  const iw = innerWidth, ih = innerHeight;
+  gPitch = small ? iw : iw * .8;
+  gTravel = gPitch * 3;
+  const hh = Math.round((ih + gTravel) * (small ? 1.1 : 1));
+  if (gal.offsetHeight !== hh) gal.style.height = hh + 'px';
+  const r = gal.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > ih) return;
+  const p = clamp(-r.top / (r.height - ih)), x = -p * gTravel, rest = small ? iw / 2 : iw * .63;
+  slides.forEach((s, i) => {
+    const sx = i * gPitch + x;
+    s.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,0,0)';
+    const c = cards[i];
+    const cl = sx + c.offsetLeft + c.offsetWidth / 2;
+    const d = (cl - rest) / iw;
+    const rot = clamp(d < 0 ? d * 120 : d * 70, -62, 32);
+    c.style.transformOrigin = d < 0 ? '100% 50%' : '0% 50%';
+    c.style.transform = 'perspective(' + (iw * .9).toFixed(0) + 'px) rotateY(' + rot.toFixed(2) + 'deg)';
+    $('.txt', s).style.opacity = clamp(1 - Math.abs(sx / gPitch) * 1.1, .12, 1);
+  });
+  progFill.style.width = (p * 100) + '%';
+  if (r.top < ih / 2 && r.bottom > ih / 2) setActive(Math.round(p * 3));
+}
+function slideY(j) {
+  const top = gal.getBoundingClientRect().top + scrollY;
+  return top + (j / 3) * (gal.offsetHeight - innerHeight);
+}
+$('.arw.prev', gal).addEventListener('click', () => goTo(slideY(Math.max(0, (gActive < 0 ? 0 : gActive) - 1)), 1.1));
+$('.arw.next', gal).addEventListener('click', () => goTo(slideY(Math.min(3, (gActive < 0 ? 0 : gActive) + 1)), 1.1));
+
+/* ---------- visitor journey ---------- */
+const proc = $('#process'), stages = $$('.stage', proc), pcard = $('#pcard'), pcap = $('#pcap');
+let pActive = 0;
+function setCap(i) {
+  const [a, b] = stages[i].dataset.cap.split('|');
+  pcap.textContent = '';
+  pcap.append(a, document.createElement('br'), b || '');
+}
+setCap(0);
+function wipeTo(i) {
+  if (!procLoaded) loadProcess();
+  const s = stages[i];
+  const lay = document.createElement('div');
+  lay.className = 'lay wipe';
+  lay.dataset.i = i;
+  pcard.insertBefore(lay, pcap);
+  setPhoto(lay, photo(ASSETS.process[i]), s.dataset.pos);
+  setCap(i);
+  requestAnimationFrame(() => requestAnimationFrame(() => lay.classList.add('go')));
+  setTimeout(() => { $$('.lay', pcard).forEach((l) => { if (l !== lay && l.compareDocumentPosition(lay) & Node.DOCUMENT_POSITION_FOLLOWING) l.remove(); }); }, 420);
+}
+const stageLine = () => small ? .7 * innerHeight : innerHeight / 2;
+function processFrame() {
+  const ih = innerHeight, r = proc.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > ih) return;
+  const line = stageLine();
+  let best = pActive, bd = Infinity;
+  stages.forEach((s, i) => {
+    const sr = s.getBoundingClientRect();
+    const d = Math.abs(sr.top + sr.height / 2 - line);
+    if (d < bd) { bd = d; best = i; }
+  });
+  if (best !== pActive) { pActive = best; wipeTo(best); }
+}
+
+/* ---------- band ---------- */
+const band = $('#band'), bandImg = $('.img', band), wash = $('.wash', band);
+function bandFrame() {
+  const ih = innerHeight, r = band.getBoundingClientRect();
+  const vis = r.bottom > 0 && r.top < ih;
+  bandImg.style.visibility = vis ? '' : 'hidden';
+  if (!vis) return;
+  bandImg.style.transform = 'translate3d(0,' + (r.top * .05).toFixed(2) + 'px,0)';
+  wash.style.opacity = (.55 * (1 - clamp((ih - r.top) / (ih * .75)))).toFixed(3);
+}
+
+/* ---------- photos: hero first, the rest only when their section comes near ---------- */
+let photosReady = false, galLoaded = false, procLoaded = false, bandLoaded = false;
+const keep = [];
+function loadGallery() { if (galLoaded || !photosReady) return; galLoaded = true; slides.forEach((s, i) => setPhoto(cards[i], photo(ASSETS.gallery[i]), s.dataset.pos)); }
+function loadProcess() {
+  if (procLoaded || !photosReady) return; procLoaded = true;
+  ASSETS.process.forEach((n) => { const im = new Image(); im.decoding = 'async'; im.src = photo(n); keep.push(im); });
+  $$('.lay', pcard).forEach((l) => setPhoto(l, photo(ASSETS.process[+l.dataset.i]), stages[+l.dataset.i].dataset.pos));
+}
+function loadBand() { if (bandLoaded || !photosReady) return; bandLoaded = true; bandImg.style.backgroundImage = 'url("' + photo(ASSETS.band) + '")'; }
+function loadAllPhotos() { loadGallery(); loadProcess(); loadBand(); }
+function startImages() {
+  photosReady = true;
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      if (en.target === gal) loadGallery(); else if (en.target === proc) loadProcess(); else loadBand();
+      near.unobserve(en.target);
+    }), { rootMargin: '150% 0px 150% 0px' });
+    [gal, proc, band].forEach((el) => near.observe(el));
+  } else loadAllPhotos();
+}
+webpCheck.then((ok) => { if (!ok) EXT = '.jpg'; startImages(); });
+addEventListener('load', () => {
+  if (!touched) scrollTo(0, 0);
+  setTimeout(loadAllPhotos, 8000);
+});
+
+/* ---------- opening hours: today + open now (village time) ---------- */
+const nowBox = $('#now'), nowT = $('#nowT');
+const toMin = (s) => { const [h, m] = s.split('.').map(Number); return h * 60 + m; };
+function hoursTick() {
+  let day, mins;
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    const get = (t) => (parts.find((p) => p.type === t) || {}).value;
+    day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+    mins = (+get('hour') % 24) * 60 + (+get('minute'));
+  } catch (e) { return; }
+  if (day < 0 || isNaN(mins)) return;
+  $$('.days li').forEach((li) => li.classList.toggle('today', +li.dataset.d === day));
+  const [o, c] = HOURS[day];
+  let txt, open = false;
+  if (mins >= toMin(o) && mins < toMin(c)) { open = true; txt = fillIn(T('now.open'), fmtTime(c)); }
+  else if (mins < toMin(o)) txt = fillIn(T('now.before'), fmtTime(o));
+  else txt = fillIn(T('now.after'), fmtTime(HOURS[(day + 1) % 7][0]));
+  nowT.textContent = txt;
+  nowBox.classList.toggle('open', open);
+}
+hoursTick();
+setInterval(hoursTick, 60000);
+
+/* ---------- scroll guide: tells visitors what to do, start to end ---------- */
+const cue = $('#cue'), cueT = $('.t', cue), cuePg = $('.pg', cue);
+const loc = $('#loc');
+let cueCtx = '', cueTxt = '';
+function where() {
+  const half = innerHeight / 2;
+  if (hero.getBoundingClientRect().bottom > half) return 'hero';
+  const g = gal.getBoundingClientRect();
+  if (g.top > half) return 'proof';
+  if (g.bottom > half) return 'gallery';
+  if (proc.getBoundingClientRect().bottom > half) return 'process';
+  if (loc.getBoundingClientRect().top > half) return 'band';
+  if (document.documentElement.scrollHeight - innerHeight - scrollY > 60) return 'loc';
+  return 'end';
+}
+function cueFrame() {
+  if (introDone && !cue.classList.contains('on')) cue.classList.add('on');
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? clamp(scrollY / max) : 0;
+  cuePg.style.strokeDashoffset = (88 * (1 - p)).toFixed(1);
+  const c = where();
+  let t;
+  if (c === 'hero') t = T(heroP < .04 ? 'cue.down' : 'cue.keep');
+  else if (c === 'proof') t = T('cue.proof');
+  else if (c === 'gallery') t = gActive < 3 ? fillIn(T('cue.gal'), Math.max(gActive, 0) + 1) : T('cue.galEnd');
+  else if (c === 'process') t = pActive < 3 ? fillIn(T('cue.proc'), pActive + 1) : T('cue.procEnd');
+  else if (c === 'band') t = T('cue.band');
+  else if (c === 'loc') t = T('cue.keep');
+  else t = T('cue.top');
+  if (t !== cueTxt) { cueTxt = t; cueT.textContent = t; cue.setAttribute('aria-label', t); }
+  if (c !== cueCtx) { cueCtx = c; cue.classList.toggle('up', c === 'end'); }
+}
+cue.addEventListener('click', () => {
+  const ih = innerHeight;
+  if (cueCtx === 'end') return goTo(0, 2);
+  if (cueCtx === 'band') return goTo(loc, 1.2);
+  if (cueCtx === 'loc') return goTo(document.documentElement.scrollHeight - ih, 1.2);
+  if (cueCtx === 'hero') {
+    if (heroP < .55) return goTo(hero.offsetTop + (hero.offsetHeight - ih) * .82 * .64, 1.6);
+    return goTo($('#proof'), 1.2);
+  }
+  if (cueCtx === 'proof') return goTo(slideY(0), 1.2);
+  if (cueCtx === 'gallery') return gActive < 3 ? goTo(slideY(Math.max(gActive, 0) + 1), 1.1) : goTo(proc, 1.2);
+  if (cueCtx === 'process') {
+    if (pActive < 3) {
+      const r = stages[pActive + 1].getBoundingClientRect();
+      return goTo(scrollY + r.top + r.height / 2 - stageLine(), 1.1);
+    }
+    return goTo(band, 1.2);
+  }
+});
+
+/* ---------- location: copy the coordinates ---------- */
+const copyXY = $('#copyXY');
+let copyT = 0;
+copyXY.addEventListener('click', async () => {
+  const v = '1.4547888, 103.6913393';
+  let ok = false;
+  try { await navigator.clipboard.writeText(v); ok = true; } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = v; ta.readOnly = true; ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e2) {}
+    ta.remove(); copyXY.focus({ preventScroll: true });
+  }
+  if (!ok) { getSelection().selectAllChildren($('.coord b')); return; }   // clipboard blocked: leave the numbers selected
+  copyXY.textContent = T('loc.copied'); copyXY.classList.add('ok');
+  clearTimeout(copyT);
+  copyT = setTimeout(() => { copyXY.textContent = T('loc.copy'); copyXY.classList.remove('ok'); }, 1800);
+});
+
+/* ---------- language menu ---------- */
+const langBtn = $('#langBtn'), langMenu = $('#langMenu');
+function setLang(l) {
+  scr.forEach((id) => cancelAnimationFrame(id)); scr.clear();
+  applyText(l);
+  split(copyA); split(copyB);
+  if (aOn || reduced) $$('.ch', copyA).forEach((c) => c.classList.add('in'));
+  if (bOn || reduced) $$('.ch', copyB).forEach((c) => c.classList.add('in'));
+  setCap(pActive);
+  cueTxt = '';
+  hoursTick();
+  try { localStorage.setItem('ksm-lang', LANG); } catch (e) {}
+}
+function menu(open) {
+  langMenu.hidden = !open;
+  langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) ($('[aria-current="true"]', langMenu) || $('button', langMenu)).focus({ preventScroll: true });
+}
+langBtn.addEventListener('click', (e) => { e.stopPropagation(); menu(langMenu.hidden); });
+langMenu.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-lang]');
+  if (!b) return;
+  if (b.dataset.lang !== LANG) setLang(b.dataset.lang);
+  menu(false); langBtn.focus({ preventScroll: true });
+});
+langMenu.addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  e.preventDefault();
+  const items = $$('button', langMenu), i = items.indexOf(document.activeElement);
+  items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus({ preventScroll: true });
+});
+document.addEventListener('click', (e) => { if (!langMenu.hidden && !e.target.closest('#lang')) menu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !langMenu.hidden) { menu(false); langBtn.focus({ preventScroll: true }); } });
+addEventListener('scroll', () => { if (!langMenu.hidden) menu(false); }, { passive: true });
+
+/* ---------- resize ---------- */
+function onResize() {
+  small = mqSmall.matches;
+  sizeCv();
+  if (cells.style.display !== 'none') { sizeCells(); }
+}
+addEventListener('resize', onResize);
+sizeCv();
+
+/* ---------- main loop ---------- */
+function loop(now) {
+  try { if (lenis) lenis.raf(now); } catch (e) {}
+  try { heroFrame(now); } catch (e) {}
+  try { galleryFrame(); } catch (e) {}
+  try { processFrame(); } catch (e) {}
+  try { bandFrame(); } catch (e) {}
+  try { cueFrame(); } catch (e) {}
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
