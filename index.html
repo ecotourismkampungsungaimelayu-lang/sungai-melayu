@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kampung Sungai Melayu — Eco pelancongan Bakau</title>
-<meta name="description" content="Eco pelancongan di kampung nelayan tepi sungai: lorong hutan bakau, boat, pinto ketam dan asam pedas. Buka setiap hari, 9.00 pagi – 4.30 petang.">
-<meta name="claude:search" content="A scrolling landing page for a riverside fishing village with mangrove boat tours. A pencil-and-watercolour sketch of the village jetty turns into a drone view as you scroll, followed by a sideways 3D gallery of destinations, a four-step visitor journey with real photos and a river panorama with daily opening hours and a WhatsApp contact button, and closes with a paper-style location map with coordinates. A floating guide tells visitors to keep scrolling. A language menu switches the text between Bahasa Indonesia, Bahasa Malaysia and English. Deep green-black sections with sand and terracotta accents.">
+<meta name="description" content="Eco pelancongan di kampung nelayan tepi sungai: lorong hutan bakau, boat, pinto ketam dan asam pedas. Buka setiap hari kecuali Jumaat, 9.00 pagi – 4.30 petang.">
+<meta name="claude:search" content="A scrolling landing page for a riverside fishing village with mangrove boat tours. A pencil-and-watercolour sketch of the village jetty turns into a drone view as you scroll, followed by a sideways 3D gallery of destinations, a four-step visitor journey with real photos and a river panorama with opening hours for each day (closed on Fridays) and a WhatsApp contact button, and closes with a paper-style location map with coordinates. A floating guide tells visitors to keep scrolling. A language menu switches the text between Bahasa Indonesia, Bahasa Malaysia and English. Deep green-black sections with sand and terracotta accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
@@ -186,12 +186,13 @@ nav .pill{margin-left:6px;background:var(--lt);color:var(--ink);border-radius:99
 
 /* ---------- strip + band ---------- */
 .strip{height:calc(14*var(--u));background:var(--sand)}
-#band{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#191D1A;clip-path:inset(0)}
+#band{position:relative;height:100vh;min-height:660px;overflow:hidden;background:#191D1A;clip-path:inset(0)}
 #band .img{position:fixed;left:0;right:0;top:-5vh;height:110vh;background-size:cover;background-position:62% 50%;background-repeat:no-repeat;will-change:transform}
 #band .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,11,10,.5),rgba(9,11,10,0) 58%),linear-gradient(0deg,rgba(9,11,10,.45),rgba(9,11,10,0) 48%)}
 #band .wash{position:absolute;inset:0;background:var(--sand);opacity:.55}
-#band h2{position:absolute;z-index:2;left:calc(100*var(--u));bottom:calc(80*var(--u));font-weight:500;font-size:max(38px,calc(92*var(--u)));line-height:.98;letter-spacing:-.03em;text-transform:uppercase;color:var(--lt);max-width:calc(100vw - 200*var(--u) - 230px)}
-#band .st{position:absolute;z-index:2;right:calc(100*var(--u));bottom:calc(86*var(--u));text-align:right;color:var(--lt)}
+#band h2{position:absolute;z-index:2;left:calc(100*var(--u));bottom:max(78px,calc(80*var(--u)));font-weight:500;font-size:max(38px,min(calc(92*var(--u)),calc((100vw - 200*var(--u) - 230px)/var(--k,10.7))));white-space:nowrap;line-height:.98;letter-spacing:-.03em;text-transform:uppercase;color:var(--lt);max-width:calc(100vw - 200*var(--u) - 230px)}
+#band h2:lang(en){--k:11.5}
+#band .st{position:absolute;z-index:2;right:calc(100*var(--u));bottom:max(82px,calc(86*var(--u)));text-align:right;color:var(--lt)}
 #band .st b{font-weight:500;font-size:max(26px,calc(40*var(--u)))}
 #band .st span{display:block;font-size:max(11px,calc(11.5*var(--u)));letter-spacing:.24em;opacity:.75}
 
@@ -201,13 +202,27 @@ nav .pill{margin-left:6px;background:var(--lt);color:var(--ink);border-radius:99
   background:rgba(14,17,15,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(239,240,233,.16);color:var(--lt)}
 .visit .hrs{font-size:max(34px,calc(50*var(--u)));font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:10px 0 6px}
 .visit .sub{font-size:max(15px,calc(16*var(--u)));color:rgba(239,240,233,.78)}
-.days{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:18px 0 16px}
-.days li{text-align:center;font-size:max(12px,calc(13*var(--u)));padding:8px 0;border:1px solid rgba(239,240,233,.22);border-radius:8px;color:rgba(239,240,233,.88)}
-.days li.today{background:var(--acc);border-color:var(--acc);color:var(--dark);font-weight:600}
-.now{display:flex;align-items:flex-start;gap:10px;margin-bottom:18px;font-size:max(14.5px,calc(15*var(--u)));color:rgba(239,240,233,.9);line-height:1.4}
-.now i{width:9px;height:9px;margin-top:6px;border-radius:50%;background:#9AA294;flex:none}
-.now.open i{background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.2)}
-.now small{display:block;font-size:12.5px;color:rgba(239,240,233,.55)}
+.days{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 9px}
+.days button{position:relative;display:block;width:100%;min-height:40px;padding:0;text-align:center;font-size:max(12px,calc(13*var(--u)));border:1px solid rgba(239,240,233,.22);border-radius:8px;color:rgba(239,240,233,.88);transition:background .2s,border-color .2s,color .2s}
+.days button::before{content:"";position:absolute;inset:-6px -4px}
+.days button:hover{background:rgba(239,240,233,.12);border-color:rgba(239,240,233,.5)}
+.days .today button{border-color:var(--acc)}
+.days .today button::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--acc)}
+.days .shut button{border-style:dashed;color:rgba(239,240,233,.62)}
+.days .shut [aria-hidden]{text-decoration:line-through;text-decoration-thickness:1px}
+.days button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);border-style:solid;color:var(--dark);font-weight:600}
+.days .shut button[aria-pressed="true"] [aria-hidden]{text-decoration:none}
+.days .today button[aria-pressed="true"]::after{background:var(--dark)}
+.now{--i:0;position:relative;margin-bottom:16px;padding:10px 12px 9px;border-radius:10px;background:rgba(239,240,233,.1);font-size:max(14.5px,calc(15*var(--u)));line-height:1.4;color:rgba(239,240,233,.9)}
+.now::before{content:"";position:absolute;top:-6px;left:calc((100% + 6px)*(var(--i) + .5)/7 - 3px);margin-left:-6px;border:6px solid transparent;border-top:0;border-bottom-color:rgba(239,240,233,.1);transition:left .3s var(--ease)}
+.now .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.now b{font-weight:600;color:var(--lt)}
+.now .s{display:inline-flex;align-items:center;gap:7px;font-size:max(13px,calc(13.5*var(--u)));white-space:nowrap}
+.now .s::before{content:"";width:8px;height:8px;border-radius:50%;background:#9AA294;flex:none}
+.now.ok .s::before{background:var(--wa)}
+.now.live .s::before{box-shadow:0 0 0 3px rgba(37,211,102,.25)}
+.now.off .s::before{background:var(--acc)}
+.now small{display:block;margin-top:1px;font-size:12.5px;color:rgba(239,240,233,.66)}
 .wa-big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:999px;background:var(--lt);color:var(--ink);font-weight:500;font-size:max(15.5px,calc(16.5*var(--u)));transition:transform .2s var(--ease)}
 .wa-big:hover{transform:translateY(-1px)}
 .wa-big .ico{color:#1DA851}
@@ -299,8 +314,8 @@ nav .pill{margin-left:6px;background:var(--lt);color:var(--ink);border-radius:99
   .stage{padding-top:calc(min(34vh,62vw) + 60px);max-width:none;min-height:100vh;justify-content:flex-start}
   #band{display:flex;flex-direction:column;gap:28px;height:auto;min-height:100vh;min-height:100svh;padding:84px 6vw 100px}
   #band .img{background-position:80% 50%}
-  .visit{position:relative;left:auto;top:auto;width:auto;max-width:460px}
-  #band h2{position:relative;left:auto;bottom:auto;margin-top:auto;max-width:none;font-size:clamp(32px,10vw,72px)}
+  .visit{position:relative;left:auto;top:auto;width:auto;max-width:max(460px,calc(430*var(--u)))}
+  #band h2{position:relative;left:auto;bottom:auto;margin-top:auto;max-width:none;white-space:normal;font-size:clamp(32px,10vw,72px)}
   #band .st{position:relative;right:auto;bottom:auto;text-align:left}
   #loc{display:block;min-height:0}
   .map{position:relative;left:0;height:58vh;height:58svh;min-height:350px;max-height:640px}
@@ -352,7 +367,14 @@ nav .pill{margin-left:6px;background:var(--lt);color:var(--ink);border-radius:99
   .pair .lg{display:none}
   .pair .sm{display:inline}
 }
-@media (max-width:340px){.pair .btn{gap:6px;padding:0 2px;font-size:14px}.pair .ico{width:18px;height:18px}}
+/* short laptop screens: a tighter hours card, clear of the big heading */
+@media (orientation:landscape) and (min-width:821px) and (max-height:760px){
+  .visit{top:88px;padding-top:16px;padding-bottom:14px}
+  .wa-big{min-height:48px}
+  .now{margin-bottom:13px}
+  .visit .num{margin-top:8px}
+}
+@media (max-width:340px){.now{padding:9px 10px 8px;font-size:13.5px}.now .s{font-size:12.5px;gap:6px}.now small{font-size:11.5px}.now .r{gap:6px}.pair .btn{gap:6px;padding:0 2px;font-size:14px}.pair .ico{width:18px;height:18px}}
 @media (orientation:landscape) and (max-height:340px){.copy,.copy.b{top:68px;padding:10px 16px 6px}.copy .split{font-size:25px}.copy p.s{margin-bottom:4px}}
 @media (prefers-reduced-motion:reduce){
   .ch,.ch.in{opacity:1;filter:none;transition:none}
@@ -408,7 +430,7 @@ nav .pill{margin-left:6px;background:var(--lt);color:var(--ink);border-radius:99
           <a class="btn wa" href="https://wa.me/601167796693" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span class="lg" data-k="a.wa">Chat di WhatsApp</span><span class="sm">WhatsApp</span></a>
           <a class="btn gm" href="https://maps.app.goo.gl/LXcWDRscQLMuw11d9" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="lg" data-k="a.map">Lokasi di Google Maps</span><span class="sm">Google Maps</span></a>
         </div>
-        <a class="sec" href="#band"><i></i><span data-k="a.hrs">Buka setiap hari, 9 pagi – 4.30 petang</span></a>
+        <a class="sec" href="#band"><i></i><span data-k="a.hrs">Buka 9 pagi – 4.30 petang, Jumaat tutup</span></a>
       </div>
     </div>
 
@@ -546,17 +568,17 @@ nav .pill{margin-left:6px;background:var(--lt);color:var(--ink);border-radius:99
   <div class="visit fadeup">
     <div class="eyebrow" data-k="v.e">Waktu operasi</div>
     <div class="hrs" data-k="v.hrs">09.00–16.30</div>
-    <p class="sub" data-k="v.sub">Setiap hari, Isnin hingga Ahad</p>
-    <ul class="days">
-      <li data-d="1"><span aria-hidden="true">Isn</span><span class="sr">Isnin 09.00–16.30</span></li>
-      <li data-d="2"><span aria-hidden="true">Sel</span><span class="sr">Selasa 09.00–16.30</span></li>
-      <li data-d="3"><span aria-hidden="true">Rab</span><span class="sr">Rabu 09.00–16.30</span></li>
-      <li data-d="4"><span aria-hidden="true">Kha</span><span class="sr">Khamis 09.00–16.30</span></li>
-      <li data-d="5"><span aria-hidden="true">Jum</span><span class="sr">Jumaat 09.00–16.30</span></li>
-      <li data-d="6"><span aria-hidden="true">Sab</span><span class="sr">Sabtu 09.00–16.30</span></li>
-      <li data-d="0"><span aria-hidden="true">Ahd</span><span class="sr">Ahad 09.00–16.30</span></li>
+    <p class="sub" data-k="v.sub">Setiap hari kecuali Jumaat</p>
+    <ul class="days" aria-label="Pilih hari untuk melihat waktu operasi" data-ka="v.pick">
+      <li data-d="1"><button type="button" aria-pressed="true"><span aria-hidden="true">Isn</span><span class="sr">Isnin, 09.00–16.30</span></button></li>
+      <li data-d="2"><button type="button" aria-pressed="false"><span aria-hidden="true">Sel</span><span class="sr">Selasa, 09.00–16.30</span></button></li>
+      <li data-d="3"><button type="button" aria-pressed="false"><span aria-hidden="true">Rab</span><span class="sr">Rabu, 09.00–16.30</span></button></li>
+      <li data-d="4"><button type="button" aria-pressed="false"><span aria-hidden="true">Kha</span><span class="sr">Khamis, 09.00–16.30</span></button></li>
+      <li data-d="5" class="shut"><button type="button" aria-pressed="false"><span aria-hidden="true">Jum</span><span class="sr">Jumaat, tutup</span></button></li>
+      <li data-d="6"><button type="button" aria-pressed="false"><span aria-hidden="true">Sab</span><span class="sr">Sabtu, 09.00–16.30</span></button></li>
+      <li data-d="0"><button type="button" aria-pressed="false"><span aria-hidden="true">Ahd</span><span class="sr">Ahad, 09.00–16.30</span></button></li>
     </ul>
-    <p class="now" id="now"><i></i><span><span id="nowT" data-k="now.daily">Buka setiap hari</span><small data-k="v.tz">Waktu tempatan (GMT+8)</small></span></p>
+    <div class="now" id="now" aria-live="polite"><div class="r"><b>Isnin</b><span class="s">Buka</span></div><div class="h">Buka 9.00 pagi, tutup 4.30 petang</div><small>Waktu tempatan (GMT+8)</small></div>
     <a class="wa-big" href="https://wa.me/601167796693" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-k="v.wa">Hubungi melalui WhatsApp</span></a>
     <p class="num">+60 11-6779 6693</p>
   </div>
@@ -613,7 +635,7 @@ nav .pill{margin-left:6px;background:var(--lt);color:var(--ink);border-radius:99
   <div><b>Kampung Sungai Melayu</b><span data-k="f.tag">Eco pelancongan bakau di kampung nelayan tepi sungai.</span></div>
   <div class="fr">
     <a href="https://wa.me/601167796693" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp +60 11-6779 6693</a>
-    <span data-k="f.hrs">Buka setiap hari, 9.00 pagi – 4.30 petang</span>
+    <span data-k="f.hrs">Buka setiap hari kecuali Jumaat, 9.00 pagi – 4.30 petang</span>
     <address><span class="eyebrow" data-k="f.al">Alamat</span><a href="https://maps.app.goo.gl/LXcWDRscQLMuw11d9" target="_blank" rel="noopener" data-k="f.addr">Eco pelancongan Sungai Melayu<br>Sebelah Restoran Asam Pedas<br>(berdekatan klinik desa)<br>Jalan Kampung Sungai Melayu,<br>Kampung Sungai Melayu,<br>79503 Iskandar Puteri, Johor</a></address>
   </div>
 </footer>
@@ -787,10 +809,15 @@ const CLIP = {
   mob: [.70, .50, 1.8, 3.8]                          // phones: framing x from .70 to .50 while the camera rises
 };
 
-/* ---------- opening hours (index = day of week: 0 Sunday ... 6 Saturday) ---------- */
+/* ---------- opening hours: [opens, closes] for each day, null = closed that day ---------- */
 const HOURS = [
-  ['09.00', '16.30'], ['09.00', '16.30'], ['09.00', '16.30'], ['09.00', '16.30'],
-  ['09.00', '16.30'], ['09.00', '16.30'], ['09.00', '16.30']
+  ['09.00', '16.30'],   // 0 Sunday
+  ['09.00', '16.30'],   // 1 Monday
+  ['09.00', '16.30'],   // 2 Tuesday
+  ['09.00', '16.30'],   // 3 Wednesday
+  ['09.00', '16.30'],   // 4 Thursday
+  null,                 // 5 Friday: closed
+  ['09.00', '16.30']    // 6 Saturday
 ];
 const TZ = 'Asia/Kuala_Lumpur';
 
@@ -804,7 +831,7 @@ const I18N = {
     'lang.label': 'Bahasa',
     'hero.alt': 'Sketsa jeti Kampung Sungai Melayu di tepi sungai berhutan bakau',
     'a.p': 'Ekowisata Sungai Melayu. Lorong hutan bakau, perahu, dan restoran asam pedas yang diwariskan turun‑temurun.',
-    'a.l1': 'Akar bakau,', 'a.l2': 'arus sungai —', 'a.wa': 'Chat via WhatsApp', 'a.map': 'Lokasi di Google Maps', 'a.hrs': 'Buka setiap hari 09.00–16.30',
+    'a.l1': 'Akar bakau,', 'a.l2': 'arus sungai —', 'a.wa': 'Chat via WhatsApp', 'a.map': 'Lokasi di Google Maps', 'a.hrs': 'Buka 09.00–16.30, Jumat tutup',
     'b.p': 'Dari jeti kampung hingga ke dalam lorong bakau, nelayan dan pemandu setempat mengajak Anda mengenal sungai yang menghidupi mereka.',
     'b.l1': '— dan kampung', 'b.l2': 'yang tetap hidup.', 'b.plan': 'Rencanakan Kunjungan', 'b.dest': 'Lihat Destinasi',
     'pr.h1': 'Hidup dari sungai,', 'pr.h2a': 'dan masih terjaga', 'pr.h2b': 'hari ini.',
@@ -832,11 +859,12 @@ const I18N = {
     's4.p': 'Perjalanan ditutup di rumah makan panggung dengan sepiring asam pedas ikan dan pemandangan sungai menjelang senja.',
     's4.l1': 'Asam pedas ikan', 's4.l2': 'Makan tepi sungai', 's4.l3': 'Oleh-oleh lokal', 's4.cap': 'Restoran Asam Pedas|Makan tepi sungai',
     'bd.alt': 'Panorama sungai berhutan bakau dengan perahu wisata',
-    'v.e': 'Jam buka', 'v.hrs': '09.00–16.30', 'v.sub': 'Setiap hari, Senin sampai Minggu', 'v.tz': 'Waktu setempat (GMT+8)', 'v.wa': 'Hubungi via WhatsApp',
-    'now.daily': 'Buka setiap hari', 'now.open': 'Buka sekarang · tutup pukul {t}', 'now.before': 'Sedang tutup · buka hari ini pukul {t}', 'now.after': 'Sedang tutup · buka besok pukul {t}',
+    'v.e': 'Jam buka', 'v.hrs': '09.00–16.30', 'v.sub': 'Setiap hari kecuali Jumat', 'v.pick': 'Pilih hari untuk melihat jam buka', 'v.tz': 'Waktu setempat (GMT+8)', 'v.wa': 'Hubungi via WhatsApp',
+    'now.today': 'Hari ini, {d}', 'now.day': 'Buka', 'now.shut': 'Tutup', 'now.open': 'Buka sekarang', 'now.before': 'Belum buka', 'now.after': 'Sudah tutup',
+    'now.hrs': 'Buka {o}, tutup {c}', 'now.off': 'Tutup seharian', 'now.next': 'Buka kembali {d}, {t}', 'now.tmr': 'besok',
     'days.s': ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'], 'days.f': ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
     'bd.h1': 'Sungai Melayu', 'bd.h2': 'Hidup bersama bakau', 'bd.st': 'PENGALAMAN UTAMA',
-    'f.tag': 'Ekowisata bakau di kampung nelayan tepi sungai.', 'f.hrs': 'Buka setiap hari, 09.00–16.30',
+    'f.tag': 'Ekowisata bakau di kampung nelayan tepi sungai.', 'f.hrs': 'Buka setiap hari kecuali Jumat, 09.00–16.30',
     'cue.down': 'Gulir ke bawah', 'cue.keep': 'Terus gulir', 'cue.proof': 'Gulir ke destinasi', 'cue.gal': 'Destinasi {n} / 4 · terus gulir',
     'cue.galEnd': 'Lanjut ke perjalanan', 'cue.proc': 'Tahap {n} / 4 · terus gulir', 'cue.procEnd': 'Lanjut ke jam buka', 'cue.top': 'Kembali ke atas',
     'loc.e': 'Lokasi', 'loc.h1': 'Temui kami', 'loc.h2': 'di tepi sungai.',
@@ -852,7 +880,7 @@ const I18N = {
     'lang.label': 'Bahasa',
     'hero.alt': 'Lakaran jeti Kampung Sungai Melayu di tepi sungai berhutan bakau',
     'a.p': 'Eco pelancongan Sungai Melayu. Lorong hutan bakau, boat dan restoran asam pedas warisan turun‑temurun.',
-    'a.l1': 'Akar bakau,', 'a.l2': 'arus sungai —', 'a.wa': 'Chat di WhatsApp', 'a.map': 'Lokasi di Google Maps', 'a.hrs': 'Buka setiap hari, 9 pagi – 4.30 petang',
+    'a.l1': 'Akar bakau,', 'a.l2': 'arus sungai —', 'a.wa': 'Chat di WhatsApp', 'a.map': 'Lokasi di Google Maps', 'a.hrs': 'Buka 9 pagi – 4.30 petang, Jumaat tutup',
     'b.p': 'Dari jeti kampung hingga ke dalam lorong bakau, nelayan dan pemandu tempatan membawa anda mengenali sungai yang menjadi sumber rezeki mereka.',
     'b.l1': '— dan kampung', 'b.l2': 'yang terus hidup.', 'b.plan': 'Rancang Lawatan', 'b.dest': 'Lihat Destinasi',
     'pr.h1': 'Hidup daripada sungai,', 'pr.h2a': 'dan masih terpelihara', 'pr.h2b': 'hingga kini.',
@@ -880,11 +908,12 @@ const I18N = {
     's4.p': 'Perjalanan berakhir di restoran atas tiang dengan sepinggan asam pedas ikan dan pemandangan sungai menjelang senja.',
     's4.l1': 'Asam pedas ikan', 's4.l2': 'Makan tepi sungai', 's4.l3': 'Buah tangan tempatan', 's4.cap': 'Restoran Asam Pedas|Makan tepi sungai',
     'bd.alt': 'Panorama sungai berhutan bakau dengan boat pelancong',
-    'v.e': 'Waktu operasi', 'v.hrs': '09.00–16.30', 'v.sub': 'Setiap hari, Isnin hingga Ahad', 'v.tz': 'Waktu tempatan (GMT+8)', 'v.wa': 'Hubungi melalui WhatsApp',
-    'now.daily': 'Buka setiap hari', 'now.open': 'Sedang dibuka · tutup pada {t}', 'now.before': 'Sedang ditutup · dibuka hari ini pada {t}', 'now.after': 'Sedang ditutup · dibuka esok pada {t}',
+    'v.e': 'Waktu operasi', 'v.hrs': '09.00–16.30', 'v.sub': 'Setiap hari kecuali Jumaat', 'v.pick': 'Pilih hari untuk melihat waktu operasi', 'v.tz': 'Waktu tempatan (GMT+8)', 'v.wa': 'Hubungi melalui WhatsApp',
+    'now.today': 'Hari ini, {d}', 'now.day': 'Buka', 'now.shut': 'Tutup', 'now.open': 'Sedang dibuka', 'now.before': 'Belum dibuka', 'now.after': 'Sudah tutup',
+    'now.hrs': 'Buka {o}, tutup {c}', 'now.off': 'Tutup sepanjang hari', 'now.next': 'Dibuka semula {d}, {t}', 'now.tmr': 'esok',
     'days.s': ['Ahd', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab'], 'days.f': ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'],
     'bd.h1': 'Sungai Melayu', 'bd.h2': 'Hidup bersama bakau', 'bd.st': 'PENGALAMAN UTAMA',
-    'f.tag': 'Eco pelancongan bakau di kampung nelayan tepi sungai.', 'f.hrs': 'Buka setiap hari, 9.00 pagi – 4.30 petang',
+    'f.tag': 'Eco pelancongan bakau di kampung nelayan tepi sungai.', 'f.hrs': 'Buka setiap hari kecuali Jumaat, 9.00 pagi – 4.30 petang',
     'cue.down': 'Tatal ke bawah', 'cue.keep': 'Teruskan menatal', 'cue.proof': 'Tatal ke destinasi', 'cue.gal': 'Destinasi {n} / 4 · teruskan menatal',
     'cue.galEnd': 'Teruskan ke perjalanan', 'cue.proc': 'Peringkat {n} / 4 · teruskan menatal', 'cue.procEnd': 'Teruskan ke waktu operasi', 'cue.top': 'Kembali ke atas',
     'loc.e': 'Lokasi', 'loc.h1': 'Jumpa kami', 'loc.h2': 'di tepi sungai.',
@@ -900,7 +929,7 @@ const I18N = {
     'lang.label': 'Language',
     'hero.alt': 'Sketch of the Kampung Sungai Melayu jetty on a mangrove-lined river',
     'a.p': 'Sungai Melayu eco-tourism. Mangrove channels, boats and an asam pedas restaurant handed down through generations.',
-    'a.l1': 'Mangrove roots,', 'a.l2': 'river currents —', 'a.wa': 'Chat on WhatsApp', 'a.map': 'Find us on Google Maps', 'a.hrs': 'Open daily, 9 am – 4:30 pm',
+    'a.l1': 'Mangrove roots,', 'a.l2': 'river currents —', 'a.wa': 'Chat on WhatsApp', 'a.map': 'Find us on Google Maps', 'a.hrs': 'Open 9 am – 4:30 pm, closed Fridays',
     'b.p': 'From the village jetty deep into the mangrove channels, local fishermen and guides introduce you to the river that sustains them.',
     'b.l1': '— and a village', 'b.l2': 'that lives on.', 'b.plan': 'Plan a Visit', 'b.dest': 'See Destinations',
     'pr.h1': 'Living from the river,', 'pr.h2a': 'and still cared for', 'pr.h2b': 'today.',
@@ -928,11 +957,12 @@ const I18N = {
     's4.p': 'The trip ends at the stilt restaurant with a plate of fish asam pedas and river views as dusk falls.',
     's4.l1': 'Fish asam pedas', 's4.l2': 'Riverside dining', 's4.l3': 'Local souvenirs', 's4.cap': 'Asam Pedas Restaurant|Riverside dining',
     'bd.alt': 'Panorama of the mangrove-lined river with a tour boat',
-    'v.e': 'Opening hours', 'v.hrs': '9 am – 4:30 pm', 'v.sub': 'Every day, Monday to Sunday', 'v.tz': 'Local time (GMT+8)', 'v.wa': 'Contact us on WhatsApp',
-    'now.daily': 'Open daily', 'now.open': 'Open now · closes at {t}', 'now.before': 'Closed now · opens today at {t}', 'now.after': 'Closed now · opens tomorrow at {t}',
+    'v.e': 'Opening hours', 'v.hrs': '9 am – 4:30 pm', 'v.sub': 'Every day except Friday', 'v.pick': 'Choose a day to see its opening hours', 'v.tz': 'Local time (GMT+8)', 'v.wa': 'Contact us on WhatsApp',
+    'now.today': 'Today, {d}', 'now.day': 'Open', 'now.shut': 'Closed', 'now.open': 'Open now', 'now.before': 'Not open yet', 'now.after': 'Closed now',
+    'now.hrs': 'Opens {o}, closes {c}', 'now.off': 'Closed all day', 'now.next': 'Opens again {d}, {t}', 'now.tmr': 'tomorrow',
     'days.s': ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], 'days.f': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     'bd.h1': 'Sungai Melayu', 'bd.h2': 'Living with mangroves', 'bd.st': 'KEY EXPERIENCES',
-    'f.tag': 'Mangrove eco-tourism in a riverside fishing village.', 'f.hrs': 'Open daily, 9:00 am – 4:30 pm',
+    'f.tag': 'Mangrove eco-tourism in a riverside fishing village.', 'f.hrs': 'Open every day except Friday, 9:00 am – 4:30 pm',
     'cue.down': 'Scroll down', 'cue.keep': 'Keep scrolling', 'cue.proof': 'Scroll to destinations', 'cue.gal': 'Destination {n} / 4 · keep scrolling',
     'cue.galEnd': 'On to the journey', 'cue.proc': 'Step {n} / 4 · keep scrolling', 'cue.procEnd': 'On to opening hours', 'cue.top': 'Back to top',
     'loc.e': 'Location', 'loc.h1': 'Find us', 'loc.h2': 'by the river.',
@@ -985,9 +1015,10 @@ function applyText(lang) {
   $$('[data-kalt]').forEach((el) => { el.alt = T(el.dataset.kalt); });
   $$('[data-kcap]').forEach((el) => { el.dataset.cap = T(el.dataset.kcap); });
   $$('.days li').forEach((li) => {
-    const d = +li.dataset.d, sp = li.children;
+    const d = +li.dataset.d, sp = $$('span', li), h = HOURS[d];
     sp[0].textContent = T('days.s')[d];
-    sp[1].textContent = T('days.f')[d] + ' ' + T('v.hrs');
+    sp[1].textContent = T('days.f')[d] + ', ' + (h ? fmtTime(h[0]) + ' – ' + fmtTime(h[1]) : T('now.shut'));
+    li.classList.toggle('shut', !h);
   });
   $('#copyA h1').setAttribute('aria-label', T('a.l1') + ' ' + T('a.l2'));
   $('#copyB h2').setAttribute('aria-label', T('b.l1') + ' ' + T('b.l2'));
@@ -1410,27 +1441,58 @@ addEventListener('load', () => {
   setTimeout(loadAllPhotos, 8000);
 });
 
-/* ---------- opening hours: today + open now (village time) ---------- */
-const nowBox = $('#now'), nowT = $('#nowT');
+/* ---------- opening hours: tap a day to see its times; starts on today (village time) ---------- */
+const nowBox = $('#now'), dayLis = $$('.days li');
 const toMin = (s) => { const [h, m] = s.split('.').map(Number); return h * 60 + m; };
-function hoursTick() {
-  let day, mins;
+const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+let picked = null;                    // day chosen by the visitor; null = follow today
+function villageNow() {
   try {
     const parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
     const get = (t) => (parts.find((p) => p.type === t) || {}).value;
-    day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-    mins = (+get('hour') % 24) * 60 + (+get('minute'));
-  } catch (e) { return; }
-  if (day < 0 || isNaN(mins)) return;
-  $$('.days li').forEach((li) => li.classList.toggle('today', +li.dataset.d === day));
-  const [o, c] = HOURS[day];
-  let txt, open = false;
-  if (mins >= toMin(o) && mins < toMin(c)) { open = true; txt = fillIn(T('now.open'), fmtTime(c)); }
-  else if (mins < toMin(o)) txt = fillIn(T('now.before'), fmtTime(o));
-  else txt = fillIn(T('now.after'), fmtTime(HOURS[(day + 1) % 7][0]));
-  nowT.textContent = txt;
-  nowBox.classList.toggle('open', open);
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+    const mins = (+get('hour') % 24) * 60 + (+get('minute'));
+    if (day >= 0 && !isNaN(mins)) return { day, mins };
+  } catch (e) {}
+  return { day: -1, mins: 0 };
 }
+/* "opens again tomorrow, 9.00 am": the first open day after d */
+function nextOpen(d, isToday) {
+  for (let k = 1; k <= 7; k++) {
+    const n = (d + k) % 7;
+    if (HOURS[n]) return T('now.next').replace('{d}', isToday && k === 1 ? T('now.tmr') : T('days.f')[n]).replace('{t}', fmtTime(HOURS[n][0])) + ' (GMT+8)';
+  }
+  return T('v.tz');
+}
+function hoursTick() {
+  const { day, mins } = villageNow();
+  const d = picked != null ? picked : day >= 0 ? day : 1, h = HOURS[d], isToday = d === day;
+  let state = h ? 'now.day' : 'now.shut', note = h ? T('v.tz') : nextOpen(d, isToday);
+  if (h && isToday) {
+    if (mins < toMin(h[0])) state = 'now.before';
+    else if (mins < toMin(h[1])) state = 'now.open';
+    else { state = 'now.after'; note = nextOpen(d, true); }
+  }
+  dayLis.forEach((li, k) => {
+    const n = +li.dataset.d;
+    li.classList.toggle('today', n === day);
+    li.firstElementChild.setAttribute('aria-pressed', n === d ? 'true' : 'false');
+    if (n === d) nowBox.style.setProperty('--i', k);
+  });
+  const name = T('days.f')[d];
+  put($('b', nowBox), isToday ? T('now.today').replace('{d}', name) : name);
+  put($('.s', nowBox), T(state));
+  put($('.h', nowBox), h ? T('now.hrs').replace('{o}', fmtTime(h[0])).replace('{c}', fmtTime(h[1])) : T('now.off'));
+  put($('small', nowBox), note);
+  nowBox.classList.toggle('ok', state === 'now.open' || state === 'now.day');
+  nowBox.classList.toggle('live', state === 'now.open');
+  nowBox.classList.toggle('off', !h);
+}
+dayLis.forEach((li) => li.firstElementChild.addEventListener('click', () => {
+  const n = +li.dataset.d;
+  picked = n === villageNow().day ? null : n;
+  hoursTick();
+}));
 hoursTick();
 setInterval(hoursTick, 60000);
 
